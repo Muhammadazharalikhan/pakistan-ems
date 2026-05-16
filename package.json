@@ -1,6 +1,14 @@
 {
+  "name": "pakistan-ems",
+  "version": "1.0.0",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "dev": "node backend/src/server.js"
+  },
   "dependencies": {
     "bcrypt": "^6.0.0",
-    "mysql2": "^3.22.3"
+    "express": "^4.18.2",
+    "mysql2": "^3.22.3",
+    "winston": "^3.19.0"
   }
 }
