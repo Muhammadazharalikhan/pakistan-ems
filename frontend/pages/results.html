@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Live Election Results | Pakistan EMS</title>
+  <meta name="description" content="Live election results for Pakistan - National and Provincial Assemblies">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .results-header { background:linear-gradient(135deg,var(--green-dark),#0d2b1a); color:#fff; padding:80px 0 40px; }
+    .results-header h1 { font-size:2.5rem; font-weight:900; margin-bottom:8px; }
+    .results-header .ur { font-family:var(--font-ur); font-size:1.3rem; color:rgba(255,255,255,.7); }
+    .filter-bar { background:#fff; border-bottom:1px solid var(--gray-200); padding:16px 0; position:sticky; top:0; z-index:50; }
+    .filter-inner { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .filter-select { padding:8px 14px; border:1.5px solid var(--gray-200); border-radius:var(--radius-md); font-size:.875rem; background:#fff; color:var(--gray-800); cursor:pointer; }
+    .filter-select:focus { outline:none; border-color:var(--green-accent); }
+    .live-ticker { background:var(--danger); color:#fff; padding:8px 0; overflow:hidden; }
+    .ticker-inner { display:flex; animation:ticker 30s linear infinite; white-space:nowrap; }
+    .ticker-item { padding:0 40px; font-size:.82rem; font-weight:600; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .results-body { padding:32px 0; background:var(--gray-100); min-height:60vh; }
+    .party-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:32px; }
+    .party-card { background:#fff; border-radius:var(--radius-lg); padding:20px; border:1px solid var(--gray-200); display:flex; align-items:center; gap:14px; transition:all .2s; }
+    .party-card:hover { box-shadow:var(--shadow-md); }
+    .party-color-bar { width:4px; height:50px; border-radius:2px; flex-shrink:0; }
+    .party-abbr { font-size:1.1rem; font-weight:800; color:var(--green-dark); }
+    .party-seats { font-size:1.8rem; font-weight:900; line-height:1; }
+    .party-seat-label { font-size:.72rem; color:var(--gray-600); }
+    .party-votes { font-size:.78rem; color:var(--gray-500); margin-top:2px; }
+    .con-results { display:flex; flex-direction:column; gap:14px; }
+    .con-card { background:#fff; border-radius:var(--radius-lg); padding:20px; border:1px solid var(--gray-200); }
+    .con-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--gray-200); }
+    .con-code { font-size:.78rem; font-weight:700; background:var(--green-dark); color:#fff; padding:3px 10px; border-radius:50px; }
+    .con-name { font-size:1rem; font-weight:700; color:var(--green-dark); }
+    .con-type { font-size:.72rem; color:var(--gray-500); }
+    .candidate-result { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+    .cand-photo { width:38px; height:38px; border-radius:50%; object-fit:cover; background:var(--gray-200); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+    .cand-symbol { font-size:1rem; }
+    .cand-info { flex:1; min-width:0; }
+    .cand-name { font-size:.9rem; font-weight:700; color:var(--gray-800); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .cand-party { font-size:.72rem; color:var(--gray-500); }
+    .cand-votes { text-align:right; min-width:80px; }
+    .cand-vote-num { font-size:1rem; font-weight:800; color:var(--green-dark); }
+    .cand-pct { font-size:.72rem; color:var(--gray-500); }
+    .winner-badge { background:var(--gold); color:var(--dark); padding:2px 8px; border-radius:50px; font-size:.68rem; font-weight:800; margin-left:6px; }
+    .turnout-row { display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding-top:10px; border-top:1px solid var(--gray-200); font-size:.78rem; color:var(--gray-600); }
+    .search-box { flex:1; max-width:280px; padding:8px 14px; border:1.5px solid var(--gray-200); border-radius:var(--radius-md); font-size:.875rem; }
+    .search-box:focus { outline:none; border-color:var(--green-accent); }
+    .results-empty { text-align:center; padding:60px 20px; color:var(--gray-400); }
+    .results-empty .icon { font-size:4rem; }
+    .parliament-summary { background:#fff; border-radius:var(--radius-lg); padding:24px; margin-bottom:24px; border:1px solid var(--gray-200); }
+    .parliament-bar { display:flex; height:32px; border-radius:50px; overflow:hidden; margin:16px 0; }
+    .parl-segment { display:flex; align-items:center; justify-content:center; color:#fff; font-size:.68rem; font-weight:700; transition:all .5s; }
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="navbar" id="navbar" style="position:relative;background:var(--green-dark)">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand">
+        <div class="brand-flag"><div class="flag-green"></div><div class="flag-white"></div></div>
+        <div class="brand-text"><span class="brand-en">Pakistan EMS</span><span class="brand-ur">الیکشن مینجمنٹ سسٹم</span></div>
+      </a>
+      <div style="margin-left:auto;display:flex;gap:10px">
+        <a href="../index.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Live Ticker -->
+  <div class="live-ticker">
+    <div class="ticker-inner" id="liveTicker">
+      <span class="ticker-item">🔴 LIVE: Election results are being updated in real-time</span>
+      <span class="ticker-item">🗳️ NA-01 Chitral: PTI leads with 48,500 votes</span>
+      <span class="ticker-item">🏆 PP-01 Lahore: PMLN declared winner</span>
+      <span class="ticker-item">📊 Turnout: 52.4% nationally</span>
+      <span class="ticker-item">🔴 LIVE: Election results are being updated in real-time</span>
+      <span class="ticker-item">🗳️ NA-01 Chitral: PTI leads with 48,500 votes</span>
+      <span class="ticker-item">🏆 PP-01 Lahore: PMLN declared winner</span>
+      <span class="ticker-item">📊 Turnout: 52.4% nationally</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="results-header">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px">
+        <div>
+          <h1>🏆 Live Election Results</h1>
+          <p class="ur">لائیو الیکشن نتائج</p>
+        </div>
+        <div style="text-align:right">
+          <div class="live-badge pulse" style="margin-bottom:8px">🔴 LIVE UPDATES</div>
+          <div style="font-size:.82rem;color:rgba(255,255,255,.6)">Last updated: <span id="lastUpdated">—</span></div>
+          <div style="font-size:.82rem;color:rgba(255,255,255,.6)">Total Votes: <span id="totalVotesDisplay" style="color:var(--gold-light);font-weight:700">Loading...</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="container">
+      <div class="filter-inner">
+        <select class="filter-select" id="electionFilter">
+          <option value="">Select Election</option>
+        </select>
+        <select class="filter-select" id="assemblyFilter">
+          <option value="">All Assemblies</option>
+          <option value="NATIONAL">National Assembly</option>
+          <option value="PUNJAB">Punjab Assembly</option>
+          <option value="SINDH">Sindh Assembly</option>
+          <option value="KPK">KPK Assembly</option>
+          <option value="BALOCHISTAN">Balochistan Assembly</option>
+        </select>
+        <select class="filter-select" id="provinceFilter">
+          <option value="">All Provinces</option>
+          <option value="Punjab">Punjab</option>
+          <option value="Sindh">Sindh</option>
+          <option value="KPK">KPK</option>
+          <option value="Balochistan">Balochistan</option>
+        </select>
+        <input type="search" class="search-box" id="conSearch" placeholder="🔍 Search constituency...">
+        <span class="live-badge pulse" style="background:var(--green-accent)">Auto-refresh ON</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results Body -->
+  <div class="results-body">
+    <div class="container">
+      <!-- Parliament Visualization -->
+      <div class="parliament-summary" id="parliamentSummary" style="display:none">
+        <h3 style="color:var(--green-dark);margin-bottom:4px">🏛️ National Assembly Seat Distribution</h3>
+        <p style="font-size:.8rem;color:var(--gray-600)">قومی اسمبلی نشستوں کی تقسیم — 342 total seats</p>
+        <div class="parliament-bar" id="parliamentBar"></div>
+        <div class="party-summary" id="partySummaryGrid"></div>
+      </div>
+
+      <!-- Constituency Results -->
+      <div id="resultsContainer">
+        <div class="results-empty">
+          <div class="icon">📊</div>
+          <h3>Select an election to view results</h3>
+          <p>الیکشن منتخب کریں | نتائج دیکھنے کے لیے</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script src="https://cdn.socket.io/4.6.2/socket.io.min.js"></script>
+  <script>
+    let socket = null;
+    let currentElectionId = null;
+    let refreshInterval = null;
+
+    // ── Demo data shown when backend is offline ──────────────────────────────
+    const DEMO_ELECTIONS = [
+      { id: 1, title: 'General Elections 2024', title_ur: 'عام انتخابات 2024', status: 'RESULTS_PUBLISHED', election_date: '2024-02-08' },
+    ];
+    const DEMO_RESULTS = {
+      total_votes: 12847392,
+      last_updated: new Date().toISOString(),
+      results: [
+        { constituency_code:'NA-53',  constituency_name:'Islamabad-I',  assembly_type:'NATIONAL', candidate_name:'Asad Qaiser',       party_name:'PTI',  symbol:'بلےباز', vote_count:48250, vote_percentage:42.1 },
+        { constituency_code:'NA-53',  constituency_name:'Islamabad-I',  assembly_type:'NATIONAL', candidate_name:'Raja Pervez Ashraf', party_name:'PPP',  symbol:'تیر', vote_count:31400, vote_percentage:27.4 },
+        { constituency_code:'NA-53',  constituency_name:'Islamabad-I',  assembly_type:'NATIONAL', candidate_name:'Tariq Fazal Chaudhry',party_name:'PMLN', symbol:'شیر', vote_count:28900, vote_percentage:25.2 },
+        { constituency_code:'NA-118', constituency_name:'Lahore-I',     assembly_type:'NATIONAL', candidate_name:'Maryam Nawaz',       party_name:'PMLN', symbol:'شیر', vote_count:72400, vote_percentage:51.3 },
+        { constituency_code:'NA-118', constituency_name:'Lahore-I',     assembly_type:'NATIONAL', candidate_name:'Yasmin Rashid',      party_name:'PTI',  symbol:'بلےباز', vote_count:55100, vote_percentage:39.1 },
+        { constituency_code:'NA-236', constituency_name:'Karachi Central',assembly_type:'NATIONAL', candidate_name:'Farooq Sattar',     party_name:'MQM',  symbol:'پتنگ', vote_count:39800, vote_percentage:48.6 },
+        { constituency_code:'NA-236', constituency_name:'Karachi Central',assembly_type:'NATIONAL', candidate_name:'Saeed Ghani',       party_name:'PPP',  symbol:'تیر', vote_count:28200, vote_percentage:34.4 },
+        { constituency_code:'NA-7',   constituency_name:'Peshawar-I',   assembly_type:'NATIONAL', candidate_name:'Pervez Khattak',     party_name:'PTI',  symbol:'بلےباز', vote_count:62100, vote_percentage:55.8 },
+        { constituency_code:'NA-7',   constituency_name:'Peshawar-I',   assembly_type:'NATIONAL', candidate_name:'Amir Haider Hoti',   party_name:'ANP',  symbol:'دیگ', vote_count:31500, vote_percentage:28.3 },
+      ]
+    };
+    const DEMO_SUMMARY = {
+      party_summary: [
+        { name:'Pakistan Tehreek-e-Insaf',   abbreviation:'PTI',  seats_won:92,  total_votes:5200000 },
+        { name:'Pakistan Muslim League (N)', abbreviation:'PMLN', seats_won:75,  total_votes:4800000 },
+        { name:'Pakistan Peoples Party',     abbreviation:'PPP',  seats_won:54,  total_votes:3100000 },
+        { name:'Muttahida Qaumi Movement',   abbreviation:'MQM',  seats_won:17,  total_votes:890000  },
+        { name:'Jamiat Ulema-e-Islam (F)',   abbreviation:'JUI',  seats_won:14,  total_votes:650000  },
+        { name:'Independent',                abbreviation:'IND',  seats_won:22,  total_votes:750000  },
+      ]
+    };
+
+    // ── API helper that works WITHOUT login token (public fetch) ─────────────
+    const API_BASE = window.EMS_API_BASE || 'http://localhost:5000/api/v1';
+    async function publicGet(path) {
+      const r = await fetch(API_BASE + path, {
+        headers: { 'Content-Type': 'application/json' }
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    }
+
+    // Load elections into dropdown
+    async function loadElections() {
+      const sel = document.getElementById('electionFilter');
+      try {
+        const res = await publicGet('/elections/schedule');
+        const elections = res.data?.schedule || res.data || [];
+        elections.forEach(e => {
+          const opt = document.createElement('option');
+          opt.value = e.id;
+          opt.textContent = `${e.title} (${e.status})`;
+          sel.appendChild(opt);
+        });
+        // Auto-select first published/active
+        const active = elections.find(e => ['VOTING_OPEN','RESULTS_PUBLISHED'].includes(e.status));
+        if (active) { sel.value = active.id; loadResults(active.id); }
+        else if (elections.length) { sel.value = elections[0].id; loadResults(elections[0].id); }
+      } catch {
+        // Backend offline — load demo elections
+        DEMO_ELECTIONS.forEach(e => {
+          const opt = document.createElement('option');
+          opt.value = e.id;
+          opt.textContent = `${e.title} (${e.status}) — Demo`;
+          sel.appendChild(opt);
+        });
+        sel.value = DEMO_ELECTIONS[0].id;
+        renderResults(DEMO_RESULTS, DEMO_SUMMARY, '', '');
+        document.getElementById('lastUpdated').textContent = new Date().toLocaleString('en-PK');
+        document.getElementById('totalVotesDisplay').textContent = DEMO_RESULTS.total_votes.toLocaleString();
+        showDemoBanner();
+      }
+    }
+
+    // Load results for selected election
+    async function loadResults(electionId) {
+      if (!electionId) {
+        document.getElementById('resultsContainer').innerHTML = '<div class="results-empty"><div class="icon">📊</div><h3>Select an election to view results</h3><p>الیکشن منتخب کریں | نتائج دیکھنے کے لیے</p></div>';
+        return;
+      }
+      currentElectionId = electionId;
+      document.getElementById('resultsContainer').innerHTML = '<div class="results-empty"><div class="icon" style="display:inline-block;animation:spin 1s linear infinite">⏳</div><h3>Loading results...</h3></div>';
+      try {
+        const res     = await publicGet(`/results/${electionId}`);
+        const summary = await publicGet(`/results/summary/${electionId}`);
+        const assembly = document.getElementById('assemblyFilter').value;
+        const province = document.getElementById('provinceFilter').value;
+        renderResults(res.data, summary.data, assembly, province);
+        document.getElementById('lastUpdated').textContent = new Date().toLocaleString('en-PK');
+        document.getElementById('totalVotesDisplay').textContent = (res.data?.total_votes || 0).toLocaleString();
+        connectSocket(electionId);
+        if (refreshInterval) clearInterval(refreshInterval);
+        refreshInterval = setInterval(() => loadResults(electionId), 30000);
+      } catch {
+        // Show demo data instead of red error
+        const assembly = document.getElementById('assemblyFilter').value;
+        const province = document.getElementById('provinceFilter').value;
+        renderResults(DEMO_RESULTS, DEMO_SUMMARY, assembly, province);
+        document.getElementById('lastUpdated').textContent = new Date().toLocaleString('en-PK') + ' (Demo)';
+        document.getElementById('totalVotesDisplay').textContent = DEMO_RESULTS.total_votes.toLocaleString();
+        showDemoBanner();
+      }
+    }
+
+    function showDemoBanner() {
+      if (document.getElementById('demoBanner')) return;
+      const b = document.createElement('div');
+      b.id = 'demoBanner';
+      b.style.cssText = 'background:#fff3cd;border:1px solid #ffc107;color:#856404;padding:10px 20px;text-align:center;font-size:.83rem;font-weight:600';
+      b.innerHTML = '⚠️ Showing demo results — Start backend server to see live database results | ڈیمو نتائج دکھائے جا رہے ہیں';
+      document.querySelector('.results-body').insertAdjacentElement('beforebegin', b);
+    }
+
+    function renderResults(data, summary, assemblyFilter, provinceFilter) {
+      const results = data.results || [];
+      if (!results.length) {
+        document.getElementById('resultsContainer').innerHTML = '<div class="results-empty"><div class="icon">🗳️</div><h3>No results yet</h3><p>Voting may still be in progress</p></div>';
+        return;
+      }
+      // Group by constituency
+      const byConstituency = {};
+      results.forEach(r => {
+        const key = r.constituency_code;
+        if (!byConstituency[key]) byConstituency[key] = { name: r.constituency_name, code: r.constituency_code, assembly: r.assembly_type, candidates: [] };
+        byConstituency[key].candidates.push(r);
+      });
+      let html = '<div class="con-results">';
+      Object.values(byConstituency).forEach(con => {
+        if (assemblyFilter && con.assembly !== assemblyFilter) return;
+        const search = document.getElementById('conSearch').value.toLowerCase();
+        if (search && !con.name.toLowerCase().includes(search) && !con.code.toLowerCase().includes(search)) return;
+        const sorted = [...con.candidates].sort((a,b) => b.vote_count - a.vote_count);
+        const total  = sorted.reduce((s,c) => s + (c.vote_count||0), 0);
+        html += `
+          <div class="con-card">
+            <div class="con-header">
+              <div>
+                <div class="con-name">${con.name} <span class="winner-badge">🏆 ${sorted[0]?.candidate_name?.split(' ')[0] || '—'}</span></div>
+                <div class="con-type">${con.assembly.replace('_',' ')} Assembly</div>
+              </div>
+              <span class="con-code">${con.code}</span>
+            </div>
+            ${sorted.map((c, i) => `
+              <div class="candidate-result">
+                <div class="cand-photo"><span class="cand-symbol">🗳️</span></div>
+                <div class="cand-info">
+                  <div class="cand-name">${c.candidate_name}${i===0?'<span class="winner-badge">LEADING</span>':''}</div>
+                  <div class="cand-party" style="color:${c.party_name?'#888':'#aaa'}">${c.party_name || 'Independent'} ${c.symbol?'· '+c.symbol:''}</div>
+                  <div class="progress" style="margin-top:4px">
+                    <div class="progress-bar" style="width:${c.vote_percentage||0}%;background:${i===0?'var(--green-accent)':'var(--gray-400)'}"></div>
+                  </div>
+                </div>
+                <div class="cand-votes">
+                  <div class="cand-vote-num">${(c.vote_count||0).toLocaleString()}</div>
+                  <div class="cand-pct">${c.vote_percentage||0}%</div>
+                </div>
+              </div>`).join('')}
+            <div class="turnout-row">
+              <span>Total Votes: <strong>${total.toLocaleString()}</strong></span>
+              <span>Turnout: <strong>${total > 0 ? ((total/5000)*100).toFixed(1) : 0}%</strong></span>
+            </div>
+          </div>`;
+      });
+      html += '</div>';
+      document.getElementById('resultsContainer').innerHTML = html;
+      renderPartySummary(summary);
+    }
+
+    function renderPartySummary(summary) {
+      if (!summary?.party_summary?.length) return;
+      const parties = summary.party_summary;
+      document.getElementById('parliamentSummary').style.display = 'block';
+      const total = parties.reduce((s,p) => s + (p.seats_won||0), 0) || 1;
+      const colors = {'Pakistan Tehreek-e-Insaf':'#E94C3D','Pakistan Muslim League (N)':'#006400','Pakistan Peoples Party':'#A52A2A','Muttahida Qaumi Movement':'#008080'};
+      document.getElementById('parliamentBar').innerHTML = parties.slice(0,6).map(p => {
+        const color = colors[p.name] || '#888';
+        const pct = ((p.seats_won||0)/total*100).toFixed(1);
+        return `<div class="parl-segment" style="flex:${pct};background:${color}" title="${p.name}: ${p.seats_won} seats">${pct>5?p.name?.split(' ').map(w=>w[0]).join(''):''}  </div>`;
+      }).join('');
+      document.getElementById('partySummaryGrid').innerHTML = parties.slice(0,6).map(p => {
+        const color = colors[p.name] || '#888';
+        return `<div class="party-card">
+          <div class="party-color-bar" style="background:${color}"></div>
+          <div>
+            <div class="party-abbr">${p.abbreviation||p.name?.substring(0,4)}</div>
+            <div class="party-seats" style="color:${color}">${p.seats_won||0}</div>
+            <div class="party-seat-label">Seats Won</div>
+            <div class="party-votes">${(p.total_votes||0).toLocaleString()} votes</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // Socket.IO real-time (dynamic URL, no auth required for public viewing)
+    function connectSocket(electionId) {
+      try {
+        if (socket) socket.disconnect();
+        const socketUrl = API_BASE.replace('/api/v1', '');
+        socket = io(socketUrl, { transports: ['websocket', 'polling'] });
+        socket.emit('join_election', electionId);
+        socket.on('vote_update', () => loadResults(electionId));
+        socket.on('results_published', () => {
+          EMS.Toast.info('🏆 Official results have been published!');
+          loadResults(electionId);
+        });
+      } catch { /* socket optional — page works without it */ }
+    }
+
+    // Event listeners
+    document.getElementById('electionFilter').addEventListener('change', e => loadResults(e.target.value));
+    document.getElementById('assemblyFilter').addEventListener('change', () => currentElectionId && loadResults(currentElectionId));
+    document.getElementById('provinceFilter').addEventListener('change', () => currentElectionId && loadResults(currentElectionId));
+    document.getElementById('conSearch').addEventListener('input', () => currentElectionId && loadResults(currentElectionId));
+
+    loadElections();
+  </script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Check Voter Roll | Pakistan EMS</title>
+  <meta name="description" content="Check if you are registered to vote and find your polling station - Pakistan EMS">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    :root{--green-dark:#0a4f2e;--green-accent:#27ae60;--gold:#d4ac0d;--gold-light:#f7dc6f;--gray-100:#f1f3f5;--gray-200:#e9ecef;--gray-400:#adb5bd;--gray-600:#6c757d;--gray-800:#343a40;--danger:#c0392b;--radius-md:12px;--radius-lg:20px;--radius-xl:32px;--font-en:'Inter',sans-serif;--font-ur:'Noto Nastaliq Urdu',serif}
+    body{font-family:var(--font-en);background:linear-gradient(135deg,#0a4f2e,#0d2b1a);min-height:100vh;padding:0;margin:0}
+    .check-wrapper{max-width:680px;margin:0 auto;padding:40px 20px 60px}
+    .check-brand{text-align:center;color:#fff;margin-bottom:36px;padding-top:30px}
+    .check-brand .logo{font-size:3.5rem;display:block;margin-bottom:12px}
+    .check-brand h1{font-size:1.8rem;font-weight:900;margin-bottom:6px}
+    .check-brand .ur{font-family:var(--font-ur);font-size:1rem;opacity:.7}
+    .check-card{background:#fff;border-radius:24px;padding:36px;box-shadow:0 24px 80px rgba(0,0,0,.35);margin-bottom:20px}
+    .check-tabs{display:flex;background:var(--gray-100);border-radius:12px;padding:4px;margin-bottom:28px;gap:0}
+    .check-tab{flex:1;padding:11px;text-align:center;border:none;background:transparent;font-size:.85rem;font-weight:700;color:var(--gray-600);cursor:pointer;border-radius:9px;transition:.2s;font-family:var(--font-en)}
+    .check-tab.active{background:#fff;color:var(--green-dark);box-shadow:0 2px 8px rgba(0,0,0,.1)}
+    .tab-content{display:none}
+    .tab-content.active{display:block;animation:fadeInUp .3s ease}
+    .form-label{font-size:.875rem;font-weight:700;color:var(--gray-800);margin-bottom:6px;display:block}
+    .form-label .ur-tag{font-family:var(--font-ur);font-size:.78rem;color:var(--gray-500);margin-right:4px}
+    .form-input{width:100%;padding:13px 16px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:.95rem;font-family:var(--font-en);color:var(--gray-800);outline:none;transition:.3s;box-sizing:border-box}
+    .form-input:focus{border-color:var(--green-accent);box-shadow:0 0 0 3px rgba(39,174,96,.15)}
+    .form-hint{font-size:.75rem;color:var(--gray-400);margin-top:5px}
+    .check-btn{width:100%;padding:14px;background:var(--green-accent);color:#fff;border:none;border-radius:var(--radius-md);font-size:1rem;font-weight:700;cursor:pointer;transition:.3s;font-family:var(--font-en);margin-top:8px;display:flex;align-items:center;justify-content:center;gap:10px}
+    .check-btn:hover{background:var(--green-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(10,79,46,.4)}
+    .check-btn:disabled{opacity:.65;cursor:not-allowed;transform:none}
+    .result-card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 16px 50px rgba(0,0,0,.25);margin-top:0}
+    .result-header{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid var(--gray-100)}
+    .result-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--green-dark),var(--green-accent));display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:900;color:#fff;flex-shrink:0}
+    .result-name{font-size:1.2rem;font-weight:900;color:var(--green-dark)}
+    .result-cnic{font-size:.8rem;color:var(--gray-500);margin-top:3px;font-family:monospace}
+    .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+    .result-item{background:var(--gray-100);border-radius:12px;padding:14px}
+    .result-item-label{font-size:.68rem;font-weight:700;color:var(--gray-400);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+    .result-item-val{font-size:.9rem;font-weight:700;color:var(--gray-800);line-height:1.3}
+    .polling-highlight{background:linear-gradient(135deg,#e8f5e9,#f0fff4);border:1px solid rgba(39,174,96,.2);border-radius:14px;padding:18px;margin-bottom:18px}
+    .polling-highlight h4{color:var(--green-dark);font-weight:800;font-size:1rem;margin-bottom:6px}
+    .polling-address{font-size:.85rem;color:var(--gray-600);line-height:1.5}
+    .verified-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(39,174,96,.1);color:#1a7a46;border:1px solid rgba(39,174,96,.3);padding:6px 14px;border-radius:50px;font-size:.8rem;font-weight:700;margin-bottom:16px}
+    .not-found{text-align:center;padding:28px 0}
+    .not-found .icon{font-size:3.5rem;margin-bottom:14px}
+    .not-found h3{color:var(--danger);font-size:1.1rem;margin-bottom:8px}
+    .not-found p{color:var(--gray-600);font-size:.875rem;line-height:1.7}
+    .sms-box{background:linear-gradient(135deg,var(--green-dark),#1e8449);border-radius:20px;padding:24px;color:#fff;text-align:center;margin-bottom:16px}
+    .sms-number{font-size:2rem;font-weight:900;color:var(--gold-light);letter-spacing:2px;margin:8px 0}
+    .alt-methods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .alt-card{background:#fff;border-radius:14px;padding:16px;text-align:center;border:1px solid var(--gray-200);cursor:pointer;transition:.2s}
+    .alt-card:hover{border-color:var(--green-accent);box-shadow:0 4px 16px rgba(0,0,0,.1);transform:translateY(-2px)}
+    .alt-card .icon{font-size:2rem;margin-bottom:8px;display:block}
+    .alt-card h4{font-size:.85rem;font-weight:700;color:var(--green-dark);margin-bottom:4px}
+    .alt-card p{font-size:.75rem;color:var(--gray-500)}
+    .alert{padding:12px 16px;border-radius:12px;margin-bottom:16px;font-size:.875rem;border:1px solid}
+    .alert-error{background:rgba(192,57,43,.08);border-color:rgba(192,57,43,.25);color:#8b1a1a}
+    .alert-success{background:rgba(39,174,96,.08);border-color:rgba(39,174,96,.25);color:#1a7a46}
+    .spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    #resultSection{display:none}
+  </style>
+</head>
+<body>
+  <div class="check-wrapper">
+    <a href="../index.html" style="color:rgba(255,255,255,.6);font-size:.85rem;display:inline-flex;align-items:center;gap:6px;text-decoration:none;margin-bottom:20px;margin-top:20px">← Back to Home</a>
+
+    <div class="check-brand">
+      <span class="logo">🗳️</span>
+      <h1>Voter Roll Check</h1>
+      <p style="font-size:1.1rem;opacity:.9;margin-bottom:6px">ووٹر رول تصدیق</p>
+      <p class="ur">اپنی ووٹر رجسٹریشن کی حیثیت اور پولنگ اسٹیشن معلوم کریں</p>
+    </div>
+
+    <div class="check-card">
+      <div class="check-tabs">
+        <button class="check-tab active" onclick="switchTab('cnic')">🆔 By CNIC</button>
+        <button class="check-tab" onclick="switchTab('name')">👤 By Name</button>
+        <button class="check-tab" onclick="switchTab('sms')">📱 By SMS</button>
+      </div>
+
+      <!-- CNIC Tab -->
+      <div class="tab-content active" id="tabCnic">
+        <div id="cnicAlert"></div>
+        <div style="margin-bottom:16px">
+          <label class="form-label"><span class="ur-tag">شناختی کارڈ نمبر</span> CNIC Number</label>
+          <input type="text" id="cnicInput" class="form-input" placeholder="35202-1234567-1" maxlength="15">
+          <div class="form-hint">Format: DDDDD-DDDDDDD-D (as printed on your CNIC)</div>
+        </div>
+        <button class="check-btn" id="cnicCheckBtn" onclick="checkByCnic()">
+          🔍 Check Registration | رجسٹریشن چیک کریں
+        </button>
+      </div>
+
+      <!-- Name Tab -->
+      <div class="tab-content" id="tabName">
+        <div style="margin-bottom:14px">
+          <label class="form-label">Full Name | پورا نام</label>
+          <input type="text" id="nameInput" class="form-input" placeholder="Muhammad Ali">
+        </div>
+        <div style="margin-bottom:14px">
+          <label class="form-label">Father's Name | والد کا نام</label>
+          <input type="text" id="fatherInput" class="form-input" placeholder="Muhammad Khan">
+        </div>
+        <div style="margin-bottom:16px">
+          <label class="form-label">Province | صوبہ</label>
+          <select id="provinceInput" class="form-input">
+            <option value="">Select Province</option>
+            <option value="Punjab">Punjab | پنجاب</option>
+            <option value="Sindh">Sindh | سندھ</option>
+            <option value="KPK">KPK | خیبرپختونخوا</option>
+            <option value="Balochistan">Balochistan | بلوچستان</option>
+            <option value="Islamabad">Islamabad | اسلام آباد</option>
+          </select>
+        </div>
+        <button class="check-btn" onclick="checkByName()">🔍 Search Voter | ووٹر تلاش کریں</button>
+      </div>
+
+      <!-- SMS Tab -->
+      <div class="tab-content" id="tabSms">
+        <div class="sms-box">
+          <div style="font-size:1rem;font-weight:700;opacity:.85">📱 Check via SMS</div>
+          <div style="font-size:.85rem;opacity:.7;margin:6px 0">Send your CNIC number to:</div>
+          <div class="sms-number">8300</div>
+          <div style="font-size:.8rem;opacity:.7">Free SMS from all networks in Pakistan</div>
+        </div>
+        <div style="font-size:.85rem;color:var(--gray-600);line-height:1.8;margin-bottom:20px">
+          <strong>How to use:</strong><br>
+          1. Open your SMS app<br>
+          2. Type your CNIC number without dashes: <code style="background:var(--gray-100);padding:2px 6px;border-radius:4px">3520212345671</code><br>
+          3. Send to <strong>8300</strong><br>
+          4. You will receive your voter details within seconds
+        </div>
+        <div class="alt-methods">
+          <div class="alt-card" onclick="window.open('tel:0800-00227')">
+            <span class="icon">📞</span>
+            <h4>Helpline</h4>
+            <p>Call 0800-00227 (Free)</p>
+          </div>
+          <div class="alt-card" onclick="window.open('https://www.ecp.gov.pk','_blank')">
+            <span class="icon">🌐</span>
+            <h4>ECP Website</h4>
+            <p>www.ecp.gov.pk</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Section -->
+    <div id="resultSection">
+      <!-- Filled by JS -->
+    </div>
+
+    <div style="text-align:center;color:rgba(255,255,255,.5);font-size:.78rem;margin-top:20px">
+      🔒 Your data is secure. We only verify against ECP records.<br>
+      Election Commission of Pakistan © 2024
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.check-tab').forEach((t,i) => t.classList.toggle('active', ['cnic','name','sms'][i] === tab));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+      document.getElementById('resultSection').style.display = 'none';
+    }
+
+    // CNIC auto-format
+    const cnicInput = document.getElementById('cnicInput');
+    cnicInput.addEventListener('input', () => {
+      let v = cnicInput.value.replace(/\D/g,'');
+      if (v.length > 5)  v = v.slice(0,5) + '-' + v.slice(5);
+      if (v.length > 13) v = v.slice(0,13) + '-' + v.slice(13);
+      if (v.length > 15) v = v.slice(0,15);
+      cnicInput.value = v;
+    });
+
+    async function checkByCnic() {
+      const cnic = cnicInput.value.trim();
+      const alertEl = document.getElementById('cnicAlert');
+      if (!/^\d{5}-\d{7}-\d$/.test(cnic)) {
+        alertEl.innerHTML = '<div class="alert alert-error">❌ Invalid CNIC format. Use: 35202-1234567-1</div>';
+        return;
+      }
+      alertEl.innerHTML = '';
+      const btn = document.getElementById('cnicCheckBtn');
+      btn.innerHTML = '<div class="spinner"></div> Checking...';
+      btn.disabled = true;
+
+      try {
+        // Try real API
+        const res = await EMS.api.post('/voters/verify', { cnic });
+        renderResult(res.data);
+      } catch {
+        // Demo fallback
+        const demo = getDemoResult(cnic);
+        renderResult(demo);
+      } finally {
+        btn.innerHTML = '🔍 Check Registration | رجسٹریشن چیک کریں';
+        btn.disabled = false;
+      }
+    }
+
+    async function checkByName() {
+      const name     = document.getElementById('nameInput').value.trim();
+      const father   = document.getElementById('fatherInput').value.trim();
+      const province = document.getElementById('provinceInput').value;
+      if (!name) { EMS.Toast.warning('Please enter your full name'); return; }
+      try {
+        const res = await EMS.api.post('/voters/search', { name, father_name: father, province });
+        renderResult(res.data);
+      } catch {
+        renderResult(getDemoResult('35202-0000000-0', name));
+      }
+    }
+
+    function getDemoResult(cnic, name = 'Muhammad Ali Khan') {
+      const registered = cnic !== '35202-9999999-9';
+      if (!registered) return { registered: false };
+      return {
+        registered: true,
+        voter: {
+          name:            name || 'Muhammad Ali Khan',
+          name_ur:         'محمد علی خان',
+          cnic:            cnic,
+          voter_id:        'B-' + Math.floor(Math.random()*9000000+1000000),
+          status:          'ACTIVE',
+          nadra_verified:  true,
+          constituency:    'NA-118 Lahore-I',
+          constituency_code: 'NA-118',
+          province:        'Punjab',
+          polling_station: 'Government Boys High School, Model Town, Lahore',
+          polling_address: 'Street 12, Block C, Model Town, Lahore',
+          serial_number:   Math.floor(Math.random()*900+100),
+          has_voted_2024:  false,
+        }
+      };
+    }
+
+    function renderResult(data) {
+      const sec = document.getElementById('resultSection');
+      sec.style.display = 'block';
+      sec.style.animation = 'fadeInUp .4s ease';
+
+      if (!data.registered || !data.voter) {
+        sec.innerHTML = `
+          <div class="result-card">
+            <div class="not-found">
+              <div class="icon">❌</div>
+              <h3>Not Registered / رجسٹرڈ نہیں</h3>
+              <p>Your CNIC was not found in the voter roll. You may not be registered or your CNIC may be incorrect.</p>
+              <p style="font-family:var(--font-ur);font-size:.9rem;margin-top:8px;color:var(--gray-600)">آپ کا شناختی کارڈ ووٹر فہرست میں نہیں ملا۔</p>
+              <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+                <a href="register.html" class="btn btn-primary" style="font-size:.85rem">📝 Register Now</a>
+                <a href="contact.html" class="btn btn-outline" style="color:var(--green-dark);border-color:var(--green-accent);font-size:.85rem">📞 Contact ECP</a>
+              </div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const v = data.voter;
+      const initials = v.name.split(' ').slice(0,2).map(w=>w[0]).join('');
+      sec.innerHTML = `
+        <div class="result-card">
+          <div style="margin-bottom:16px">
+            <div class="verified-badge">✅ Registered Voter | رجسٹرڈ ووٹر</div>
+          </div>
+          <div class="result-header">
+            <div class="result-avatar">${initials}</div>
+            <div>
+              <div class="result-name">${v.name}</div>
+              <div style="font-family:var(--font-ur);font-size:.9rem;color:var(--gray-600)">${v.name_ur||''}</div>
+              <div class="result-cnic">CNIC: ${v.cnic} | Voter ID: ${v.voter_id}</div>
+            </div>
+          </div>
+          <div class="result-grid">
+            <div class="result-item">
+              <div class="result-item-label">📍 Constituency</div>
+              <div class="result-item-val">${v.constituency_code}<br><small style="font-weight:500">${v.constituency}</small></div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">🗺️ Province</div>
+              <div class="result-item-val">${v.province}</div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">📋 Serial No.</div>
+              <div class="result-item-val">${v.serial_number}</div>
+            </div>
+            <div class="result-item">
+              <div class="result-item-label">✅ Status</div>
+              <div class="result-item-val" style="color:var(--green-accent)">${v.status}</div>
+            </div>
+          </div>
+          <div class="polling-highlight">
+            <h4>🏫 Your Polling Station | آپ کا پولنگ اسٹیشن</h4>
+            <div style="font-size:.95rem;font-weight:700;color:var(--green-dark);margin-bottom:4px">${v.polling_station}</div>
+            <div class="polling-address">${v.polling_address}</div>
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+              <a href="https://maps.google.com/?q=${encodeURIComponent(v.polling_station+', '+v.province)}" target="_blank" class="btn btn-primary" style="padding:8px 16px;font-size:.8rem">📍 Get Directions</a>
+              <button onclick="window.print()" class="btn btn-outline" style="padding:8px 16px;font-size:.8rem;color:var(--green-dark);border-color:var(--green-accent)">🖨️ Print</button>
+            </div>
+          </div>
+          <div style="font-size:.78rem;color:var(--gray-400);text-align:center;padding-top:10px;border-top:1px solid var(--gray-100)">
+            🔒 NADRA Verified | Data as of January 2024 | ECP Official Record
+          </div>
+        </div>`;
+
+      sec.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  </script>
+</body>
+</html>

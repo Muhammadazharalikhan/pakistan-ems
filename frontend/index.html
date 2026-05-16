@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pakistan Election Management System | پاکستان الیکشن مینجمنٹ سسٹم</title>
+  <meta name="description" content="Official Pakistan Election Management System by the Election Commission of Pakistan. Register to vote, check results, and participate in democracy.">
+  <meta name="keywords" content="Pakistan Elections, ECP, Vote, Election Commission Pakistan, NADRA">
+  <meta property="og:title" content="Pakistan EMS - Election Commission of Pakistan">
+  <meta property="og:description" content="Official digital platform for Pakistan Elections">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="icon" href="images/favicon.ico">
+</head>
+<body>
+  <!-- ── NAVIGATION ── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-flag">
+          <div class="flag-green"></div>
+          <div class="flag-white"></div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-en">Pakistan EMS</span>
+          <span class="brand-ur">الیکشن مینجمنٹ سسٹم</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link active">Home | گھر</a></li>
+        <li><a href="pages/elections.html" class="nav-link">Elections | انتخابات</a></li>
+        <li><a href="pages/results.html" class="nav-link">Results | نتائج</a></li>
+        <li><a href="pages/constituencies.html" class="nav-link">Constituencies | حلقے</a></li>
+        <li><a href="pages/news.html" class="nav-link">News | خبریں</a></li>
+        <li><a href="pages/complaints.html" class="nav-link">Complaints | شکایات</a></li>
+        <li><a href="pages/contact.html" class="nav-link">Contact | رابطہ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" title="Switch Language">اردو / EN</button>
+        <a href="pages/login.html" class="btn btn-outline">Login | لاگ ان</a>
+        <a href="pages/register.html" class="btn btn-primary">Register | رجسٹر</a>
+        <button class="nav-hamburger" id="navHamburger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-particles" id="heroParticles"></div>
+      <div class="hero-crescent">☽</div>
+      <div class="hero-star">★</div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">🗳️ Election Commission of Pakistan</div>
+      <h1 class="hero-title">
+        <span class="hero-title-en">Pakistan Election</span>
+        <span class="hero-title-accent">Management System</span>
+      </h1>
+      <p class="hero-title-ur">پاکستان الیکشن مینجمنٹ سسٹم</p>
+      <p class="hero-subtitle">
+        A secure, transparent, and modern digital platform for conducting
+        Pakistan's National and Provincial Assembly elections with full integrity.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/register.html" class="btn btn-hero-primary">Register to Vote | ووٹر رجسٹریشن</a>
+        <a href="pages/results.html" class="btn btn-hero-outline">Live Results | لائیو نتائج</a>
+        <a href="pages/voter-check.html" class="btn btn-hero-glass">Check Roll | ووٹر رول چیک کریں</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-target="127">0</span><span>M+</span>
+          <span class="stat-label">Registered Voters | رجسٹرڈ ووٹرز</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="859">0</span>
+          <span class="stat-label">Constituencies | حلقے</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="90000">0</span><span>+</span>
+          <span class="stat-label">Polling Stations | پولنگ اسٹیشن</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll Down</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- ── QUICK ACTIONS ── -->
+  <section class="quick-actions section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Quick Access | فوری رسائی</h2>
+        <p>Everything you need, in one place</p>
+      </div>
+      <div class="actions-grid">
+        <a href="pages/voter-check.html" class="action-card" data-delay="0">
+          <div class="action-icon">🔍</div>
+          <h3>Verify Voter Roll</h3>
+          <p class="action-ur">ووٹر رول تصدیق</p>
+          <p>Check if you are registered and find your polling station</p>
+          <span class="action-arrow">→</span>
+        </a>
+        <a href="pages/register.html" class="action-card" data-delay="100">
+          <div class="action-icon">📝</div>
+          <h3>Voter Registration</h3>
+          <p class="action-ur">ووٹر رجسٹریشن</p>
+          <p>Register as a voter with CNIC and NADRA verification</p>
+          <span class="action-arrow">→</span>
+        </a>
+        <a href="pages/results.html" class="action-card" data-delay="200">
+          <div class="action-icon">📊</div>
+          <h3>Live Results</h3>
+          <p class="action-ur">لائیو نتائج</p>
+          <p>Real-time election results with constituency breakdown</p>
+          <span class="action-arrow">→</span>
+        </a>
+        <a href="pages/candidates.html" class="action-card" data-delay="300">
+          <div class="action-icon">👤</div>
+          <h3>Candidates</h3>
+          <p class="action-ur">امیدوار</p>
+          <p>Browse approved candidates for each constituency</p>
+          <span class="action-arrow">→</span>
+        </a>
+        <a href="pages/complaints.html" class="action-card" data-delay="400">
+          <div class="action-icon">📣</div>
+          <h3>File Complaint</h3>
+          <p class="action-ur">شکایت درج کریں</p>
+          <p>Report election irregularities to the ECP</p>
+          <span class="action-arrow">→</span>
+        </a>
+        <a href="pages/parties.html" class="action-card" data-delay="500">
+          <div class="action-icon">🏛️</div>
+          <h3>Political Parties</h3>
+          <p class="action-ur">سیاسی جماعتیں</p>
+          <p>View all registered political parties</p>
+          <span class="action-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ELECTION TIMELINE ── -->
+  <section class="election-timeline section dark-section">
+    <div class="container">
+      <div class="section-header light">
+        <h2>Election Process | انتخابی عمل</h2>
+        <p>The transparent electoral process of Pakistan</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item" data-step="1">
+          <div class="timeline-icon">📋</div>
+          <div class="timeline-content">
+            <h3>Nomination</h3>
+            <p class="ur">نامزدگی</p>
+            <p>Candidates submit nomination papers to Returning Officers</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-step="2">
+          <div class="timeline-icon">✅</div>
+          <div class="timeline-content">
+            <h3>Scrutiny</h3>
+            <p class="ur">جانچ پڑتال</p>
+            <p>Returning Officers verify candidate eligibility</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-step="3">
+          <div class="timeline-icon">📢</div>
+          <div class="timeline-content">
+            <h3>Campaigning</h3>
+            <p class="ur">انتخابی مہم</p>
+            <p>Approved candidates campaign within ECP guidelines</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-step="4">
+          <div class="timeline-icon">🗳️</div>
+          <div class="timeline-content">
+            <h3>Polling Day</h3>
+            <p class="ur">پولنگ کا دن</p>
+            <p>Registered voters cast their encrypted secret ballots</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-step="5">
+          <div class="timeline-icon">📊</div>
+          <div class="timeline-content">
+            <h3>Counting</h3>
+            <p class="ur">گنتی</p>
+            <p>Automatic vote counting with Form-45 verification</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-step="6">
+          <div class="timeline-icon">🏆</div>
+          <div class="timeline-content">
+            <h3>Results</h3>
+            <p class="ur">نتائج</p>
+            <p>Official results published on Form-47</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LIVE RESULTS PREVIEW ── -->
+  <section class="live-preview section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Latest Results | تازہ ترین نتائج</h2>
+        <p>Real-time election results</p>
+        <span class="live-badge pulse">🔴 LIVE</span>
+      </div>
+      <div class="results-preview" id="resultsPreview">
+        <div class="loading-skeleton" id="resultsSkeleton">
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <a href="pages/results.html" class="btn btn-primary">View All Results | تمام نتائج دیکھیں</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECURITY FEATURES ── -->
+  <section class="security-section section dark-section">
+    <div class="container">
+      <div class="section-header light">
+        <h2>Security & Integrity | سیکیورٹی اور دیانتداری</h2>
+        <p>Multi-layered security protecting every vote</p>
+      </div>
+      <div class="security-grid">
+        <div class="security-card">
+          <div class="security-icon">🔐</div>
+          <h3>AES-256 Encryption</h3>
+          <p>Every ballot is encrypted with military-grade AES-256-CBC encryption</p>
+        </div>
+        <div class="security-card">
+          <div class="security-icon">🆔</div>
+          <h3>NADRA Verification</h3>
+          <p>Every voter verified through NADRA's national identity database</p>
+        </div>
+        <div class="security-card">
+          <div class="security-icon">🛡️</div>
+          <h3>2FA Authentication</h3>
+          <p>Two-factor authentication for all critical operations</p>
+        </div>
+        <div class="security-card">
+          <div class="security-icon">🔍</div>
+          <h3>Complete Audit Trail</h3>
+          <p>Every action is logged with full timestamp and IP tracking</p>
+        </div>
+        <div class="security-card">
+          <div class="security-icon">🗳️</div>
+          <h3>Anonymous Ballot</h3>
+          <p>Votes are anonymous – no link between voter and candidate choice</p>
+        </div>
+        <div class="security-card">
+          <div class="security-icon">⚡</div>
+          <h3>Anti-DDoS</h3>
+          <p>Rate limiting and AWS Shield protection against attacks</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NEWS ── -->
+  <section class="news-section section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Latest News | تازہ خبریں</h2>
+        <a href="pages/news.html" class="see-all">See All | تمام دیکھیں →</a>
+      </div>
+      <div class="news-grid" id="newsGrid">
+        <article class="news-card featured">
+          <div class="news-badge">📢 Announcement</div>
+          <h3>General Elections 2024 Schedule Announced</h3>
+          <p class="news-ur">عام انتخابات 2024 کے شیڈول کا اعلان</p>
+          <p>The Election Commission of Pakistan has announced the official schedule for General Elections 2024...</p>
+          <div class="news-meta">
+            <span>📅 Jan 8, 2024</span>
+            <span>🏛️ ECP Official</span>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-badge">🗳️ Voter</div>
+          <h3>Overseas Voting Registration Now Open</h3>
+          <p class="news-ur">بیرون ملک ووٹنگ رجسٹریشن کھل گئی</p>
+          <p>Pakistani citizens abroad can now register for overseas voting through the EMS portal...</p>
+          <div class="news-meta">
+            <span>📅 Jan 5, 2024</span>
+          </div>
+        </article>
+        <article class="news-card">
+          <div class="news-badge">🏛️ ECP</div>
+          <h3>Code of Conduct for Candidates Issued</h3>
+          <p class="news-ur">امیدواروں کے لیے ضابطہ اخلاق جاری</p>
+          <p>ECP has issued the Code of Conduct for political parties and candidates...</p>
+          <div class="news-meta">
+            <span>📅 Jan 3, 2024</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">🗳️ Pakistan EMS</div>
+          <p>پاکستان الیکشن مینجمنٹ سسٹم</p>
+          <p>Official digital platform of the Election Commission of Pakistan</p>
+          <div class="social-links">
+            <a href="#" class="social-link">Twitter</a>
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">YouTube</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links | فوری لنکس</h4>
+          <ul>
+            <li><a href="pages/elections.html">Elections | انتخابات</a></li>
+            <li><a href="pages/results.html">Results | نتائج</a></li>
+            <li><a href="pages/candidates.html">Candidates | امیدوار</a></li>
+            <li><a href="pages/parties.html">Parties | جماعتیں</a></li>
+            <li><a href="pages/constituencies.html">Constituencies | حلقے</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Voter Services | ووٹر خدمات</h4>
+          <ul>
+            <li><a href="pages/register.html">Register to Vote | رجسٹریشن</a></li>
+            <li><a href="pages/voter-check.html">Check Voter Roll | ووٹر رول</a></li>
+            <li><a href="pages/vote.html">Cast Vote | ووٹ ڈالیں</a></li>
+            <li><a href="pages/complaints.html">File Complaint | شکایت</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact ECP | رابطہ</h4>
+          <p>📍 Constitution Avenue, G-5/2, Islamabad</p>
+          <p>📞 051-9207400</p>
+          <p>📧 info@ecp.gov.pk</p>
+          <p>🌐 www.ecp.gov.pk</p>
+          <p class="footer-helpline">📞 Helpline: <strong>0800-00227</strong></p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2024 Election Commission of Pakistan. All rights reserved. | تمام حقوق محفوظ ہیں</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Accessibility</a>
+          <a href="#">RTI</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

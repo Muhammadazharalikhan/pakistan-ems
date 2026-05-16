@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Voter Dashboard | Pakistan EMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    body{background:var(--gray-100)}
+    .voter-layout{max-width:1100px;margin:0 auto;padding:30px 20px}
+    .voter-header{background:linear-gradient(135deg,var(--green-dark),#1e8449);color:#fff;border-radius:var(--radius-xl);padding:28px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+    .voter-name{font-size:1.5rem;font-weight:800}
+    .voter-id{font-size:.8rem;opacity:.7;margin-top:4px}
+    .voter-status-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .voter-chip{background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);color:#fff;padding:6px 14px;border-radius:50px;font-size:.75rem;font-weight:600}
+    .voter-chip.gold{background:var(--gold);color:var(--dark)}
+    .voter-grid{display:grid;grid-template-columns:1fr 2fr;gap:20px}
+    .info-card,.action-card-v{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:24px}
+    .info-card h3,.action-card-v h3{font-size:1rem;font-weight:700;color:var(--green-dark);margin-bottom:16px}
+    .info-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--gray-100);font-size:.85rem}
+    .info-row:last-child{border-bottom:none}
+    .info-label{color:var(--gray-600);font-weight:500}
+    .info-value{color:var(--gray-800);font-weight:600;text-align:right}
+    .polling-card{background:linear-gradient(135deg,#e8f5e9,#f0fff4);border:1px solid rgba(39,174,96,.2);border-radius:var(--radius-lg);padding:20px;margin-bottom:16px}
+    .polling-card h4{color:var(--green-dark);font-weight:700;margin-bottom:8px}
+    .active-election{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:20px;margin-bottom:16px;transition:all .2s}
+    .active-election:hover{box-shadow:var(--shadow-md)}
+    .election-title-v{font-size:1rem;font-weight:700;color:var(--green-dark)}
+    .election-type-badge{display:inline-block;background:rgba(39,174,96,.1);color:var(--green-dark);padding:2px 10px;border-radius:50px;font-size:.72rem;font-weight:700;margin-bottom:8px}
+    .vote-now-btn{width:100%;justify-content:center;margin-top:12px;padding:12px}
+    .voted-indicator{display:flex;align-items:center;gap:8px;background:rgba(39,174,96,.1);border:1px solid rgba(39,174,96,.3);border-radius:var(--radius-md);padding:12px;color:#1a7a46;font-weight:600;font-size:.85rem;margin-top:8px}
+    .vote-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center}
+    .vote-modal.open{display:flex}
+    .vote-modal-inner{background:#fff;border-radius:var(--radius-xl);padding:36px;max-width:600px;width:100%;margin:20px;max-height:90vh;overflow-y:auto}
+    .candidate-vote-card{border:2px solid var(--gray-200);border-radius:var(--radius-lg);padding:16px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:14px;margin-bottom:10px}
+    .candidate-vote-card:hover{border-color:var(--green-accent);background:rgba(39,174,96,.04)}
+    .candidate-vote-card.selected{border-color:var(--green-accent);background:rgba(39,174,96,.08)}
+    .candidate-symbol-big{width:52px;height:52px;border-radius:50%;background:var(--gray-200);display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+    .confirm-vote-section{display:none;padding:20px;background:var(--gray-100);border-radius:var(--radius-md);margin-top:16px}
+    .confirm-vote-section.visible{display:block}
+    @media(max-width:768px){.voter-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar" style="position:relative;background:var(--green-dark)">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand"><div class="brand-flag"><div class="flag-green"></div><div class="flag-white"></div></div><div class="brand-text"><span class="brand-en">Pakistan EMS</span><span class="brand-ur">الیکشن مینجمنٹ سسٹم</span></div></a>
+      <div style="margin-left:auto;display:flex;gap:10px">
+        <a href="complaints.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)">📣 Complaint</a>
+        <button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="voter-layout">
+    <!-- Header -->
+    <div class="voter-header">
+      <div>
+        <div class="voter-name" id="voterName">Loading...</div>
+        <div class="voter-id" id="voterId">Voter ID: —</div>
+        <div class="voter-status-chips" id="voterChips"></div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:3rem">🗳️</div>
+        <div style="font-size:.8rem;opacity:.7">Your democratic right</div>
+        <div style="font-family:var(--font-ur);font-size:.9rem;opacity:.7">آپ کا جمہوری حق</div>
+      </div>
+    </div>
+
+    <div class="voter-grid">
+      <!-- Left: Info -->
+      <div>
+        <div class="info-card" style="margin-bottom:16px">
+          <h3>👤 Personal Info | ذاتی معلومات</h3>
+          <div id="voterInfo">
+            <div style="color:var(--gray-400);text-align:center;padding:20px">Loading...</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>📍 Polling Station | پولنگ اسٹیشن</h3>
+          <div id="pollingStation">
+            <div style="color:var(--gray-400);text-align:center;padding:20px">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Actions -->
+      <div>
+        <div class="action-card-v" style="margin-bottom:16px">
+          <h3>🗳️ Active Elections | فعال انتخابات</h3>
+          <div id="activeElections">
+            <div style="color:var(--gray-400);text-align:center;padding:20px">Loading...</div>
+          </div>
+        </div>
+        <div class="action-card-v" style="margin-bottom:16px">
+          <h3>📋 Vote History | ووٹنگ ریکارڈ</h3>
+          <div id="voteHistory">
+            <div style="color:var(--gray-400);text-align:center;padding:20px">Loading...</div>
+          </div>
+        </div>
+        <div class="action-card-v">
+          <h3>🔔 Notifications | اطلاعات</h3>
+          <div id="notifications">
+            <div style="color:var(--gray-400);text-align:center;padding:20px">Loading...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voting Modal -->
+  <div class="vote-modal" id="voteModal">
+    <div class="vote-modal-inner">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <div>
+          <h2 style="color:var(--green-dark)" id="modalElectionTitle">Cast Your Vote</h2>
+          <p style="font-family:var(--font-ur);color:var(--green-accent);font-size:.9rem">اپنا ووٹ ڈالیں</p>
+        </div>
+        <button onclick="closeVoteModal()" style="background:none;border:none;font-size:1.5rem;cursor:pointer">✕</button>
+      </div>
+      <div class="alert alert-warning">⚠️ Your vote is secret and cannot be changed. Vote wisely! | آپ کا ووٹ خفیہ اور ناقابل تبدیل ہے</div>
+      <div id="candidatesList"></div>
+      <div class="confirm-vote-section" id="confirmSection">
+        <h4 style="color:var(--green-dark);margin-bottom:8px">Confirm Your Vote | ووٹ کی تصدیق</h4>
+        <div id="selectedCandidateDisplay"></div>
+        <div class="form-group" style="margin-top:12px">
+          <label>Your Password (for verification) | پاس ورڈ</label>
+          <input type="password" id="votePassword" class="form-control" placeholder="Enter password to confirm">
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <button class="btn btn-outline" onclick="document.getElementById('confirmSection').classList.remove('visible')" style="flex:1;justify-content:center">← Change</button>
+          <button class="btn btn-primary" id="castVoteBtn" onclick="castVote()" style="flex:1;justify-content:center">✅ Cast Vote | ووٹ ڈالیں</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    EMS.Auth.redirectIfNotAuth('../pages/login.html');
+    const user = EMS.State.user;
+    if (user?.role !== 'VOTER' && user?.role) {
+      const roleMap = { ADMIN:'admin-dashboard.html', CANDIDATE:'candidate-dashboard.html' };
+      if (roleMap[user.role]) window.location.href = roleMap[user.role];
+    }
+
+    let selectedElection = null, selectedCandidate = null;
+
+    async function loadVoterProfile() {
+      try {
+        const res = await EMS.api.get('/voters/me');
+        const v = res.data.voter;
+        document.getElementById('voterName').textContent = v.name;
+        document.getElementById('voterId').textContent = `Voter ID: ${v.voter_id || '—'}`;
+
+        const chips = [
+          v.status === 'ACTIVE' ? '<span class="voter-chip gold">✅ Active</span>' : '<span class="voter-chip">⏳ Pending</span>',
+          v.nadra_verified ? '<span class="voter-chip">🆔 NADRA Verified</span>' : '<span class="voter-chip">❌ Unverified</span>',
+          v.is_overseas ? `<span class="voter-chip">✈️ Overseas: ${v.overseas_country}</span>` : '',
+          `<span class="voter-chip">📍 ${v.province}</span>`,
+        ];
+        document.getElementById('voterChips').innerHTML = chips.join('');
+
+        document.getElementById('voterInfo').innerHTML = `
+          <div class="info-row"><span class="info-label">CNIC</span><span class="info-value">${v.cnic}</span></div>
+          <div class="info-row"><span class="info-label">Province</span><span class="info-value">${v.province}</span></div>
+          <div class="info-row"><span class="info-label">Constituency</span><span class="info-value">${v.constituency_name||'Not Assigned'}</span></div>
+          <div class="info-row"><span class="info-label">Constituency Code</span><span class="info-value">${v.constituency_code||'—'}</span></div>`;
+
+        if (v.polling_station_name) {
+          document.getElementById('pollingStation').innerHTML = `
+            <div class="polling-card">
+              <h4>🏫 ${v.polling_station_name}</h4>
+              <p style="font-size:.85rem;color:var(--gray-600)">${v.polling_station_address||'—'}</p>
+              <a href="https://maps.google.com/?q=${v.polling_station_name}" target="_blank" class="btn btn-outline" style="margin-top:10px;font-size:.8rem;padding:6px 14px">📍 Get Directions</a>
+            </div>`;
+        }
+
+        if (v.vote_history?.length) {
+          document.getElementById('voteHistory').innerHTML = v.vote_history.map(h => `
+            <div style="padding:10px 0;border-bottom:1px solid var(--gray-200)">
+              <div style="font-weight:600;font-size:.88rem;color:var(--green-dark)">🗳️ ${h.election_title}</div>
+              <div style="font-size:.78rem;color:var(--gray-500);margin-top:2px">📅 ${EMS.formatDateTime(h.voted_at)}</div>
+              <div style="font-size:.72rem;color:var(--gray-400);margin-top:2px;font-family:monospace">Receipt: ${h.receipt_hash?.substring(0,16)}...</div>
+            </div>`).join('');
+        } else {
+          document.getElementById('voteHistory').innerHTML = '<div style="text-align:center;color:var(--gray-400);padding:20px">No voting history yet</div>';
+        }
+      } catch (err) { EMS.Toast.error('Failed to load profile: ' + err.message); }
+    }
+
+    async function loadActiveElections() {
+      try {
+        const res = await EMS.api.get('/elections?status=VOTING_OPEN');
+        const elections = res.data.elections;
+        if (!elections.length) {
+          document.getElementById('activeElections').innerHTML = '<div style="text-align:center;color:var(--gray-400);padding:20px">No active elections at this time</div>';
+          return;
+        }
+        document.getElementById('activeElections').innerHTML = elections.map(e => `
+          <div class="active-election">
+            <div class="election-type-badge">${e.election_type.replace('_',' ')}</div>
+            <div class="election-title-v">${e.title}</div>
+            <div style="font-family:var(--font-ur);font-size:.85rem;color:var(--gray-600)">${e.title_ur||''}</div>
+            <div style="font-size:.78rem;color:var(--gray-500);margin-top:6px">
+              ⏰ Voting ends: ${EMS.formatDateTime(e.voting_end)}
+            </div>
+            <div id="voteStatus_${e.id}">Checking status...</div>
+          </div>`).join('');
+        elections.forEach(e => checkVoteStatus(e));
+      } catch (err) { EMS.Toast.error(err.message); }
+    }
+
+    async function checkVoteStatus(election) {
+      try {
+        const res = await EMS.api.get(`/voting/status/${election.id}`);
+        const el = document.getElementById(`voteStatus_${election.id}`);
+        if (res.data.has_voted) {
+          el.innerHTML = `<div class="voted-indicator">✅ You have already voted in this election<br><small style="font-weight:400">Receipt: ${res.data.receipt_hash?.substring(0,20)}...</small></div>`;
+        } else {
+          el.innerHTML = `<button class="btn btn-primary vote-now-btn" onclick="openVoteModal(${election.id},'${election.title}',${election.id})">🗳️ Vote Now | ابھی ووٹ ڈالیں</button>`;
+        }
+      } catch (_) {}
+    }
+
+    async function openVoteModal(electionId, title, constitId) {
+      selectedElection = { id: electionId, constituency_id: constitId };
+      document.getElementById('modalElectionTitle').textContent = title;
+      document.getElementById('candidatesList').innerHTML = '<div style="text-align:center;padding:20px">⏳ Loading candidates...</div>';
+      document.getElementById('voteModal').classList.add('open');
+      document.getElementById('confirmSection').classList.remove('visible');
+      selectedCandidate = null;
+      try {
+        const res = await EMS.api.get(`/candidates?election_id=${electionId}&status=APPROVED`);
+        const candidates = res.data.candidates;
+        if (!candidates.length) { document.getElementById('candidatesList').innerHTML = '<div style="text-align:center;color:var(--gray-400)">No approved candidates</div>'; return; }
+        document.getElementById('candidatesList').innerHTML = candidates.map(c => `
+          <div class="candidate-vote-card" id="cand_${c.id}" onclick="selectCandidate(${c.id},'${c.name}','${c.party_name||"Independent"}','${c.symbol||""}')">
+            <div class="candidate-symbol-big">${c.symbol ? '🏵️' : '👤'}</div>
+            <div style="flex:1">
+              <div style="font-weight:700;color:var(--green-dark)">${c.name}</div>
+              <div style="font-size:.82rem;color:var(--gray-600)">${c.party_name||'Independent'}</div>
+              ${c.symbol ? `<div style="font-size:.75rem;color:var(--gray-500)">Symbol: ${c.symbol}</div>` : ''}
+            </div>
+            <div style="font-size:1.5rem">○</div>
+          </div>`).join('');
+      } catch (err) { EMS.Toast.error(err.message); }
+    }
+
+    function selectCandidate(id, name, party, symbol) {
+      selectedCandidate = { id, name, party, symbol };
+      document.querySelectorAll('.candidate-vote-card').forEach(el => el.classList.remove('selected'));
+      document.getElementById(`cand_${id}`).classList.add('selected');
+      document.getElementById('selectedCandidateDisplay').innerHTML = `
+        <div style="background:#fff;border-radius:10px;padding:14px;border:2px solid var(--green-accent)">
+          <strong>${name}</strong> — ${party} ${symbol ? '· '+symbol : ''}
+        </div>`;
+      document.getElementById('confirmSection').classList.add('visible');
+    }
+
+    async function castVote() {
+      if (!selectedCandidate || !selectedElection) return;
+      const btn = document.getElementById('castVoteBtn');
+      EMS.Loader.show(btn);
+      try {
+        const res = await EMS.api.post('/voting/cast', {
+          election_id:      selectedElection.id,
+          candidate_id:     selectedCandidate.id,
+          constituency_id:  selectedElection.constituency_id,
+        });
+        document.getElementById('voteModal').classList.remove('open');
+        document.getElementById('activeElections').innerHTML = `
+          <div style="text-align:center;padding:30px">
+            <div style="font-size:3rem">🎉</div>
+            <h3 style="color:var(--green-dark);margin:12px 0 8px">Vote Cast Successfully!</h3>
+            <p style="font-family:var(--font-ur);color:var(--green-accent)">ووٹ کامیابی سے ڈال دیا گیا</p>
+            <div style="background:var(--gray-100);border-radius:10px;padding:12px;margin-top:16px;font-family:monospace;font-size:.82rem;word-break:break-all">
+              Receipt: ${res.data.receipt_hash}
+            </div>
+            <p style="font-size:.78rem;color:var(--gray-500);margin-top:8px">Save this receipt for verification</p>
+          </div>`;
+        loadVoterProfile();
+      } catch (err) {
+        EMS.Toast.error(err.message);
+        EMS.Loader.hide(btn);
+      }
+    }
+
+    function closeVoteModal() { document.getElementById('voteModal').classList.remove('open'); }
+
+    async function loadNotifications() {
+      try {
+        const res = await EMS.api.get('/notifications?limit=5');
+        const notifs = res.data.notifications;
+        if (!notifs.length) { document.getElementById('notifications').innerHTML = '<div style="text-align:center;color:var(--gray-400);padding:20px">No notifications</div>'; return; }
+        document.getElementById('notifications').innerHTML = notifs.map(n => `
+          <div style="padding:10px 0;border-bottom:1px solid var(--gray-200);display:flex;gap:10px;align-items:flex-start">
+            <span style="font-size:1.1rem">${n.type==='ELECTION'?'🗳️':n.type==='RESULT'?'🏆':'🔔'}</span>
+            <div>
+              <div style="font-weight:600;font-size:.85rem;color:${n.is_read?'var(--gray-600)':'var(--green-dark)'}">${n.title}</div>
+              <div style="font-size:.78rem;color:var(--gray-500)">${EMS.formatDateTime(n.created_at)}</div>
+            </div>
+            ${!n.is_read ? '<div style="width:8px;height:8px;border-radius:50%;background:var(--green-accent);margin-top:4px;flex-shrink:0"></div>' : ''}
+          </div>`).join('');
+      } catch (_) {}
+    }
+
+    function logout() { EMS.api.post('/auth/logout').catch(()=>{}); EMS.Auth.clearSession(); window.location.href='../pages/login.html'; }
+
+    loadVoterProfile();
+    loadActiveElections();
+    loadNotifications();
+  </script>
+</body>
+</html>

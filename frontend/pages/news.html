@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>News & Announcements | Pakistan EMS</title>
+  <meta name="description" content="Latest election news and announcements from the Election Commission of Pakistan">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .page-hero { background:linear-gradient(135deg,var(--green-dark),#0d2b1a); color:#fff; padding:80px 0 50px; }
+    .page-hero h1 { font-size:clamp(2rem,4vw,3rem); font-weight:900; margin-bottom:8px; }
+    .subtitle-ur { font-family:var(--font-ur); font-size:1.2rem; color:rgba(255,255,255,.7); }
+    .news-body { background:var(--gray-100); padding:40px 0; min-height:60vh; }
+    .news-layout { display:grid; grid-template-columns:1fr 300px; gap:28px; }
+    /* Article list */
+    .article-featured { background:#fff; border-radius:var(--radius-xl); overflow:hidden; margin-bottom:24px; border:1px solid var(--gray-200); transition:all .3s; }
+    .article-featured:hover { box-shadow:var(--shadow-lg); transform:translateY(-2px); }
+    .article-featured-img { background:linear-gradient(135deg,var(--green-dark),var(--green-light)); height:220px; display:flex; align-items:center; justify-content:center; font-size:5rem; }
+    .article-featured-body { padding:28px; }
+    .article-cat { display:inline-flex; align-items:center; gap:6px; font-size:.72rem; font-weight:700; padding:4px 12px; border-radius:50px; margin-bottom:12px; background:rgba(39,174,96,.1); color:var(--green-dark); }
+    .article-title { font-size:1.4rem; font-weight:800; color:var(--green-dark); line-height:1.3; margin-bottom:6px; }
+    .article-title-ur { font-family:var(--font-ur); font-size:.95rem; color:var(--gray-600); margin-bottom:12px; }
+    .article-excerpt { font-size:.9rem; color:var(--gray-600); line-height:1.7; margin-bottom:16px; }
+    .article-meta { display:flex; gap:16px; font-size:.78rem; color:var(--gray-400); align-items:center; }
+    .article-card { background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:20px; margin-bottom:14px; display:flex; gap:16px; transition:all .2s; cursor:pointer; }
+    .article-card:hover { border-color:var(--green-accent); box-shadow:var(--shadow-md); transform:translateX(4px); }
+    .article-card-icon { width:56px; height:56px; border-radius:var(--radius-md); background:var(--gray-100); display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0; }
+    .article-card-body { flex:1; }
+    .article-card-title { font-size:.95rem; font-weight:700; color:var(--gray-800); line-height:1.3; margin-bottom:4px; }
+    .article-card-title-ur { font-family:var(--font-ur); font-size:.8rem; color:var(--green-accent); margin-bottom:6px; }
+    .article-card-excerpt { font-size:.82rem; color:var(--gray-500); line-height:1.5; }
+    .article-card-meta { font-size:.72rem; color:var(--gray-400); margin-top:8px; display:flex; gap:10px; }
+    /* Sidebar */
+    .sidebar-card { background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:20px; margin-bottom:16px; }
+    .sidebar-card h3 { font-size:.95rem; font-weight:700; color:var(--green-dark); margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--gray-200); }
+    .cat-list { list-style:none; }
+    .cat-list li { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--gray-100); cursor:pointer; font-size:.85rem; color:var(--gray-700); transition:all .2s; }
+    .cat-list li:hover { color:var(--green-accent); padding-left:4px; }
+    .cat-list li:last-child { border-bottom:none; }
+    .cat-count { background:var(--gray-100); color:var(--gray-600); padding:2px 8px; border-radius:50px; font-size:.72rem; font-weight:700; }
+    .breaking-item { padding:10px 0; border-bottom:1px solid var(--gray-100); font-size:.82rem; color:var(--gray-700); line-height:1.4; cursor:pointer; }
+    .breaking-item:hover { color:var(--green-accent); }
+    .breaking-item:last-child { border-bottom:none; }
+    .breaking-time { font-size:.7rem; color:var(--gray-400); margin-top:2px; }
+    .filter-strip { display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap; }
+    .cat-chip { padding:6px 16px; border-radius:50px; font-size:.8rem; font-weight:600; cursor:pointer; border:2px solid var(--gray-200); background:#fff; color:var(--gray-600); transition:all .2s; font-family:var(--font-en); }
+    .cat-chip.active { border-color:var(--green-accent); background:var(--green-accent); color:#fff; }
+    .search-news { width:100%; padding:10px 16px; border:1.5px solid var(--gray-200); border-radius:var(--radius-md); font-size:.875rem; font-family:var(--font-en); margin-bottom:20px; }
+    .search-news:focus { outline:none; border-color:var(--green-accent); }
+    @media(max-width:900px) { .news-layout { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand"><div class="brand-flag"><div class="flag-green"></div><div class="flag-white"></div></div><div class="brand-text"><span class="brand-en">Pakistan EMS</span><span class="brand-ur">الیکشن مینجمنٹ سسٹم</span></div></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="elections.html" class="nav-link">Elections | انتخابات</a></li>
+        <li><a href="results.html" class="nav-link">Results | نتائج</a></li>
+        <li><a href="constituencies.html" class="nav-link">Constituencies | حلقے</a></li>
+        <li><a href="news.html" class="nav-link active">News | خبریں</a></li>
+        <li><a href="complaints.html" class="nav-link">Complaints | شکایات</a></li>
+        <li><a href="contact.html" class="nav-link">Contact | رابطہ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+        <button class="nav-hamburger" id="navHamburger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="hero-badge" style="margin-bottom:16px">📰 ECP Official</div>
+      <h1>News & Announcements | خبریں و اعلانات</h1>
+      <p class="subtitle-ur">الیکشن کمیشن آف پاکستان کی تازہ ترین خبریں</p>
+      <p style="color:rgba(255,255,255,.65);margin-top:8px">Latest updates, press releases, and official announcements from ECP</p>
+    </div>
+  </div>
+
+  <div class="news-body">
+    <div class="container">
+      <input type="search" class="search-news" id="searchNews" placeholder="🔍 Search news and announcements...">
+      <div class="filter-strip" id="catChips">
+        <button class="cat-chip active" data-cat="ALL">All | تمام</button>
+        <button class="cat-chip" data-cat="ANNOUNCEMENT">📢 Announcements</button>
+        <button class="cat-chip" data-cat="SCHEDULE">📅 Schedules</button>
+        <button class="cat-chip" data-cat="RESULTS">🏆 Results</button>
+        <button class="cat-chip" data-cat="VOTER">🗳️ Voter Info</button>
+        <button class="cat-chip" data-cat="CANDIDATE">👤 Candidates</button>
+        <button class="cat-chip" data-cat="SECURITY">🔒 Security</button>
+      </div>
+
+      <div class="news-layout">
+        <!-- Main Content -->
+        <div>
+          <!-- Featured Article -->
+          <div class="article-featured" id="featuredArticle">
+            <div class="article-featured-img">📰</div>
+            <div class="article-featured-body">
+              <div class="article-cat">📢 Featured Announcement</div>
+              <h2 class="article-title">General Elections 2024: Complete Results Announced by ECP</h2>
+              <p class="article-title-ur">عام انتخابات 2024: الیکشن کمیشن نے مکمل نتائج کا اعلان کر دیا</p>
+              <p class="article-excerpt">The Election Commission of Pakistan (ECP) has officially announced the complete results of General Elections 2024. The elections were held on February 8, 2024 across all constituencies of Pakistan including National Assembly and all four Provincial Assemblies. A total of 127 million registered voters participated in what has been described as a historic election...</p>
+              <div class="article-meta">
+                <span>📅 February 10, 2024</span>
+                <span>🏛️ ECP Official</span>
+                <span>👁 42,850 views</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Article List -->
+          <div id="articlesList"></div>
+
+          <div style="text-align:center;margin-top:28px">
+            <button class="btn btn-outline" id="loadMoreBtn" style="color:var(--green-dark);border-color:var(--green-accent)">Load More | مزید خبریں ↓</button>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div>
+          <div class="sidebar-card">
+            <h3>🔴 Breaking News | تازہ خبریں</h3>
+            <div id="breakingList">
+              <div class="breaking-item">NA-251 Turbat by-election scheduled for April 15<div class="breaking-time">2 hours ago</div></div>
+              <div class="breaking-item">ECP issues notice to 3 candidates for code of conduct violation<div class="breaking-time">4 hours ago</div></div>
+              <div class="breaking-item">Voter list correction portal opens March 1<div class="breaking-time">Yesterday</div></div>
+              <div class="breaking-item">Senate election results: 12 newly elected senators take oath<div class="breaking-time">2 days ago</div></div>
+              <div class="breaking-item">ECP to meet political parties on delimitation concerns<div class="breaking-time">3 days ago</div></div>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h3>📂 Categories | زمرہ جات</h3>
+            <ul class="cat-list">
+              <li><span>📢 Announcements</span><span class="cat-count">28</span></li>
+              <li><span>📅 Election Schedules</span><span class="cat-count">15</span></li>
+              <li><span>🏆 Results</span><span class="cat-count">42</span></li>
+              <li><span>🗳️ Voter Information</span><span class="cat-count">31</span></li>
+              <li><span>👤 Candidates</span><span class="cat-count">19</span></li>
+              <li><span>🔒 Security</span><span class="cat-count">11</span></li>
+              <li><span>📋 Press Releases</span><span class="cat-count">54</span></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <h3>📆 Important Dates | اہم تاریخیں</h3>
+            <div style="font-size:.82rem">
+              <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--gray-100)"><span style="color:var(--gray-600)">NA-251 Polling</span><strong style="color:var(--green-dark)">Apr 15</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--gray-100)"><span style="color:var(--gray-600)">Voter List Update</span><strong style="color:var(--green-dark)">Mar 31</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--gray-100)"><span style="color:var(--gray-600)">Form-47 Publication</span><strong style="color:var(--green-dark)">Mar 15</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:8px 0"><span style="color:var(--gray-600)">Senate Session</span><strong style="color:var(--green-dark)">Mar 12</strong></div>
+            </div>
+          </div>
+
+          <div class="sidebar-card" style="background:linear-gradient(135deg,var(--green-dark),var(--green-mid));border:none">
+            <h3 style="color:#fff">📧 ECP Newsletter</h3>
+            <p style="font-size:.82rem;color:rgba(255,255,255,.7);margin-bottom:14px">Subscribe to get ECP announcements directly in your inbox</p>
+            <input type="email" placeholder="your@email.com" class="search-news" style="margin-bottom:10px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff">
+            <button class="btn btn-gold" style="width:100%;justify-content:center">Subscribe | سبسکرائب</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="footer-bottom"><div class="container"><p>© 2024 Election Commission of Pakistan</p></div></div></footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const articles = [
+      { id:1, cat:'ANNOUNCEMENT', icon:'📢', title:'Code of Conduct for Candidates and Political Parties 2024', title_ur:'امیدواروں اور سیاسی جماعتوں کے لیے ضابطہ اخلاق 2024', excerpt:'The Election Commission of Pakistan has issued the Code of Conduct for candidates and political parties for General Elections 2024. All candidates are required to comply with these regulations...', date:'Jan 15, 2024', source:'ECP Official', views:'18,420' },
+      { id:2, cat:'SCHEDULE', icon:'📅', title:'Final Schedule for Senate Elections 2024 Announced', title_ur:'سینیٹ انتخابات 2024 کا حتمی شیڈول جاری', excerpt:'The Election Commission has announced the final schedule for Senate elections. Polling will be held on March 2, 2024. The election will be conducted in all Provincial Assemblies and Parliament...', date:'Jan 18, 2024', source:'ECP Official', views:'9,200' },
+      { id:3, cat:'VOTER', icon:'🗳️', title:'Overseas Pakistani Voting Registration Now Open', title_ur:'بیرون ملک پاکستانیوں کی ووٹنگ رجسٹریشن کھل گئی', excerpt:'Pakistani citizens residing abroad can now register for overseas voting through the EMS portal or the NADRA e-Services portal. Registration deadline is January 31, 2024...', date:'Jan 5, 2024', source:'ECP Official', views:'31,750' },
+      { id:4, cat:'RESULTS', icon:'🏆', title:'National Assembly Seats Summary — Final Results', title_ur:'قومی اسمبلی نشستوں کا خلاصہ — حتمی نتائج', excerpt:'The Election Commission of Pakistan has published the final seat allocation for the National Assembly following General Elections 2024. Form-47 has been officially submitted...', date:'Feb 12, 2024', source:'ECP Official', views:'58,000' },
+      { id:5, cat:'SECURITY', icon:'🔒', title:'ECP Implements Advanced Digital Security for Election System', title_ur:'الیکشن کمیشن نے الیکشن سسٹم کے لیے جدید ڈیجیٹل سیکیورٹی نافذ کی', excerpt:'The Election Commission of Pakistan has implemented AES-256 encryption and multi-factor authentication across the Pakistan Election Management System to ensure vote integrity...', date:'Dec 20, 2023', source:'ECP IT Dept', views:'12,300' },
+      { id:6, cat:'CANDIDATE', icon:'👤', title:'Nomination Papers Schedule for NA-251 By-Election', title_ur:'این اے-251 ضمنی انتخاب کے لیے کاغذات نامزدگی کا شیڈول', excerpt:'The Returning Officer for NA-251 Turbat has announced the schedule for submission of nomination papers. Candidates must submit their papers between March 15-20, 2024...', date:'Mar 1, 2024', source:'RO NA-251', views:'4,800' },
+      { id:7, cat:'ANNOUNCEMENT', icon:'📢', title:'Punjab Local Bodies Elections: Final Voter List Published', title_ur:'پنجاب بلدیاتی انتخابات: حتمی ووٹر فہرست شائع', excerpt:'The Election Commission has published the final voter list for Punjab Local Bodies Elections. Citizens can verify their registration at any ECP district office or online portal...', date:'Mar 10, 2024', source:'ECP Punjab', views:'22,100' },
+      { id:8, cat:'VOTER', icon:'🗳️', title:'How to Find Your Polling Station — Complete Guide', title_ur:'اپنا پولنگ اسٹیشن کیسے معلوم کریں — مکمل گائیڈ', excerpt:'Voters can find their polling station using their CNIC number through SMS (send CNIC to 8300), the ECP website, or the Pakistan EMS voter portal. Step-by-step instructions...', date:'Jan 25, 2024', source:'ECP Official', views:'45,600' },
+    ];
+
+    let currentCat = 'ALL', page = 0, pageSize = 4;
+
+    function getFiltered() {
+      const search = document.getElementById('searchNews').value.toLowerCase();
+      return articles.filter(a => {
+        if (currentCat !== 'ALL' && a.cat !== currentCat) return false;
+        if (search && !a.title.toLowerCase().includes(search) && !a.excerpt.toLowerCase().includes(search)) return false;
+        return true;
+      });
+    }
+
+    function render(reset = true) {
+      if (reset) page = 0;
+      const list = getFiltered();
+      const shown = list.slice(0, (page + 1) * pageSize);
+      document.getElementById('articlesList').innerHTML = shown.map(a => `
+        <div class="article-card">
+          <div class="article-card-icon">${a.icon}</div>
+          <div class="article-card-body">
+            <div class="article-card-title">${a.title}</div>
+            <div class="article-card-title-ur">${a.title_ur}</div>
+            <div class="article-card-excerpt">${a.excerpt.substring(0,120)}...</div>
+            <div class="article-card-meta">
+              <span>📅 ${a.date}</span>
+              <span>🏛️ ${a.source}</span>
+              <span>👁 ${a.views}</span>
+            </div>
+          </div>
+        </div>`).join('');
+      document.getElementById('loadMoreBtn').style.display = shown.length < list.length ? 'inline-flex' : 'none';
+    }
+
+    document.getElementById('catChips').addEventListener('click', e => {
+      if (!e.target.dataset.cat) return;
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+      e.target.classList.add('active');
+      currentCat = e.target.dataset.cat;
+      render();
+    });
+    document.getElementById('searchNews').addEventListener('input', () => render());
+    document.getElementById('loadMoreBtn').addEventListener('click', () => { page++; render(false); });
+    document.getElementById('navHamburger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', scrollY > 50));
+    render();
+  </script>
+</body>
+</html>

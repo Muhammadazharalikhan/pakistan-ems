@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Contact ECP | Pakistan EMS</title>
+  <meta name="description" content="Contact the Election Commission of Pakistan - offices, helpline, and online support">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .page-hero { background:linear-gradient(135deg,var(--green-dark),#0d2b1a); color:#fff; padding:80px 0 50px; }
+    .page-hero h1 { font-size:clamp(2rem,4vw,3rem); font-weight:900; margin-bottom:8px; }
+    .subtitle-ur { font-family:var(--font-ur); font-size:1.2rem; color:rgba(255,255,255,.7); }
+    .contact-body { background:var(--gray-100); padding:50px 0; }
+    .contact-grid { display:grid; grid-template-columns:1fr 420px; gap:28px; }
+    /* Contact form */
+    .form-card { background:#fff; border-radius:var(--radius-xl); padding:36px; border:1px solid var(--gray-200); }
+    .form-card h2 { font-size:1.3rem; font-weight:800; color:var(--green-dark); margin-bottom:4px; }
+    .form-card .ur-label { font-family:var(--font-ur); font-size:.9rem; color:var(--gray-600); margin-bottom:20px; display:block; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    /* Info cards */
+    .info-col { display:flex; flex-direction:column; gap:16px; }
+    .info-card { background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:22px; }
+    .info-card h3 { font-size:1rem; font-weight:700; color:var(--green-dark); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+    .contact-row { display:flex; align-items:flex-start; gap:12px; padding:10px 0; border-bottom:1px solid var(--gray-100); }
+    .contact-row:last-child { border-bottom:none; }
+    .contact-icon { width:36px; height:36px; border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:1rem; flex-shrink:0; }
+    .ci-green { background:rgba(39,174,96,.1); }
+    .ci-blue  { background:rgba(41,128,185,.1); }
+    .ci-gold  { background:rgba(212,172,13,.1); }
+    .contact-label { font-size:.75rem; color:var(--gray-400); font-weight:600; margin-bottom:2px; }
+    .contact-value { font-size:.9rem; font-weight:700; color:var(--gray-800); line-height:1.3; }
+    .contact-value a { color:var(--green-dark); text-decoration:none; }
+    .contact-value a:hover { text-decoration:underline; }
+    /* Offices */
+    .office-card { background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius-lg); padding:20px; margin-bottom:12px; transition:all .2s; }
+    .office-card:hover { border-color:var(--green-accent); box-shadow:var(--shadow-sm); }
+    .office-city { font-size:1rem; font-weight:700; color:var(--green-dark); margin-bottom:4px; }
+    .office-city-ur { font-family:var(--font-ur); font-size:.85rem; color:var(--gray-500); margin-bottom:8px; }
+    .office-address { font-size:.83rem; color:var(--gray-600); line-height:1.5; margin-bottom:8px; }
+    .office-meta { display:flex; gap:12px; font-size:.78rem; color:var(--gray-500); flex-wrap:wrap; }
+    /* FAQ */
+    .faq-item { background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius-lg); margin-bottom:10px; overflow:hidden; }
+    .faq-q { padding:16px 20px; font-weight:600; font-size:.9rem; color:var(--gray-800); cursor:pointer; display:flex; justify-content:space-between; align-items:center; transition:all .2s; }
+    .faq-q:hover { background:var(--gray-100); }
+    .faq-a { padding:0 20px; max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s; font-size:.875rem; color:var(--gray-600); line-height:1.7; }
+    .faq-a.open { max-height:300px; padding:0 20px 16px; }
+    .faq-toggle { font-size:1.1rem; transition:transform .3s; color:var(--green-accent); }
+    .faq-toggle.open { transform:rotate(45deg); }
+    /* Map placeholder */
+    .map-box { background:linear-gradient(135deg,#e8f5e9,#f0fff4); border:1px solid rgba(39,174,96,.2); border-radius:var(--radius-lg); height:220px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:var(--green-dark); }
+    .helpline-box { background:linear-gradient(135deg,var(--green-dark),var(--green-mid)); color:#fff; border-radius:var(--radius-xl); padding:28px; text-align:center; margin-bottom:28px; }
+    .helpline-number { font-size:2.5rem; font-weight:900; color:var(--gold-light); letter-spacing:2px; }
+    .helpline-sub { font-size:.85rem; opacity:.75; margin-top:6px; }
+    @media(max-width:900px) { .contact-grid { grid-template-columns:1fr; } .form-row { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand"><div class="brand-flag"><div class="flag-green"></div><div class="flag-white"></div></div><div class="brand-text"><span class="brand-en">Pakistan EMS</span><span class="brand-ur">الیکشن مینجمنٹ سسٹم</span></div></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="elections.html" class="nav-link">Elections | انتخابات</a></li>
+        <li><a href="results.html" class="nav-link">Results | نتائج</a></li>
+        <li><a href="constituencies.html" class="nav-link">Constituencies | حلقے</a></li>
+        <li><a href="news.html" class="nav-link">News | خبریں</a></li>
+        <li><a href="complaints.html" class="nav-link">Complaints | شکایات</a></li>
+        <li><a href="contact.html" class="nav-link active">Contact | رابطہ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+        <button class="nav-hamburger" id="navHamburger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="hero-badge" style="margin-bottom:16px">🏛️ Election Commission of Pakistan</div>
+      <h1>Contact ECP | رابطہ کریں</h1>
+      <p class="subtitle-ur">الیکشن کمیشن آف پاکستان سے رابطہ</p>
+      <p style="color:rgba(255,255,255,.65);margin-top:8px">Get in touch with ECP offices across Pakistan. We are here to help.</p>
+    </div>
+  </div>
+
+  <div class="contact-body">
+    <div class="container">
+
+      <!-- Helpline Banner -->
+      <div class="helpline-box">
+        <div style="font-size:1rem;font-weight:700;opacity:.85;margin-bottom:8px">📞 ECP Toll-Free Helpline | مفت ہیلپ لائن</div>
+        <div class="helpline-number">0800-00227</div>
+        <div class="helpline-sub">Available Mon–Sat, 9 AM – 5 PM PST | دستیاب ہفتہ و اتوار کے علاوہ</div>
+        <div style="margin-top:16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <a href="tel:0800-00227" class="btn btn-gold">📞 Call Now</a>
+          <a href="mailto:info@ecp.gov.pk" class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)">📧 Email ECP</a>
+          <a href="complaints.html" class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)">📣 File Complaint</a>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact Form -->
+        <div>
+          <div class="form-card">
+            <h2>📩 Send a Message | پیغام بھیجیں</h2>
+            <span class="ur-label">اپنا سوال یا تجویز بھیجیں</span>
+            <div id="formAlert"></div>
+            <form id="contactForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Full Name | پورا نام</label>
+                  <input type="text" id="fullName" class="form-control" placeholder="Muhammad Ali" required>
+                </div>
+                <div class="form-group">
+                  <label>CNIC (Optional)</label>
+                  <input type="text" id="cnic" class="form-control" placeholder="35202-1234567-1" maxlength="15">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Email | ای میل</label>
+                  <input type="email" id="email" class="form-control" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                  <label>Phone | فون</label>
+                  <input type="tel" id="phone" class="form-control" placeholder="03001234567">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Subject | موضوع</label>
+                <select id="subject" class="form-control" required>
+                  <option value="">Select Subject | موضوع منتخب کریں</option>
+                  <option value="voter_registration">Voter Registration | ووٹر رجسٹریشن</option>
+                  <option value="polling_station">Polling Station Query | پولنگ اسٹیشن</option>
+                  <option value="candidate_info">Candidate Information | امیدوار معلومات</option>
+                  <option value="result_query">Result Query | نتائج سوال</option>
+                  <option value="complaint">Election Complaint | انتخابی شکایت</option>
+                  <option value="technical">Technical Support | تکنیکی مدد</option>
+                  <option value="media">Media Inquiry | میڈیا پوچھ گچھ</option>
+                  <option value="other">Other | دیگر</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Province | صوبہ</label>
+                <select id="province" class="form-control">
+                  <option value="">Select Province</option>
+                  <option value="Punjab">Punjab | پنجاب</option>
+                  <option value="Sindh">Sindh | سندھ</option>
+                  <option value="KPK">KPK | خیبرپختونخوا</option>
+                  <option value="Balochistan">Balochistan | بلوچستان</option>
+                  <option value="Islamabad">Islamabad | اسلام آباد</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Message | پیغام</label>
+                <textarea id="message" class="form-control" rows="5" placeholder="Write your message or query here..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-label" style="font-size:.85rem;display:flex;align-items:center;gap:8px">
+                  <input type="checkbox" required style="accent-color:var(--green-accent)">
+                  I confirm this message is genuine | میں اس پیغام کی صداقت کی تصدیق کرتا ہوں
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary" id="sendBtn" style="width:100%;justify-content:center;padding:14px">
+                📨 Send Message | پیغام بھیجیں
+              </button>
+            </form>
+          </div>
+
+          <!-- FAQ Section -->
+          <div style="margin-top:28px">
+            <h2 style="font-size:1.3rem;font-weight:800;color:var(--green-dark);margin-bottom:16px">❓ Frequently Asked Questions | اکثر پوچھے جانے والے سوالات</h2>
+            <div id="faqList"></div>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="info-col">
+
+          <!-- Head Office -->
+          <div class="info-card">
+            <h3>🏛️ Head Office | صدر دفتر</h3>
+            <div class="contact-row">
+              <div class="contact-icon ci-green">📍</div>
+              <div><div class="contact-label">Address</div><div class="contact-value">Constitution Avenue, G-5/2<br>Islamabad 44000, Pakistan<br><span style="font-family:var(--font-ur);font-size:.85rem;color:var(--gray-500)">آئین ایونیو، جی-5/2، اسلام آباد</span></div></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon ci-green">📞</div>
+              <div><div class="contact-label">Phone</div><div class="contact-value"><a href="tel:051-9207400">051-9207400</a> | <a href="tel:051-9207401">051-9207401</a></div></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon ci-blue">📧</div>
+              <div><div class="contact-label">Email</div><div class="contact-value"><a href="mailto:info@ecp.gov.pk">info@ecp.gov.pk</a></div></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon ci-blue">🌐</div>
+              <div><div class="contact-label">Website</div><div class="contact-value"><a href="https://www.ecp.gov.pk" target="_blank">www.ecp.gov.pk</a></div></div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-icon ci-gold">⏰</div>
+              <div><div class="contact-label">Office Hours</div><div class="contact-value">Mon–Sat: 9 AM – 5 PM<br><span style="color:var(--gray-500);font-size:.8rem">Closed on Sundays & Public Holidays</span></div></div>
+            </div>
+            <div class="map-box" style="margin-top:14px">
+              <div style="font-size:2.5rem">🗺️</div>
+              <div style="font-weight:600">ECP Head Office, Islamabad</div>
+              <a href="https://maps.google.com/?q=Election+Commission+of+Pakistan+Islamabad" target="_blank" class="btn btn-primary" style="font-size:.8rem;padding:8px 16px">Open in Google Maps →</a>
+            </div>
+          </div>
+
+          <!-- Provincial Offices -->
+          <div class="info-card">
+            <h3>🏢 Provincial Offices | صوبائی دفاتر</h3>
+            <div class="office-card">
+              <div class="office-city">Punjab | پنجاب</div>
+              <div class="office-address">ECP Punjab Office, 21-A Lawrence Road, Lahore</div>
+              <div class="office-meta"><span>📞 042-99200671</span><span>📧 punjab@ecp.gov.pk</span></div>
+            </div>
+            <div class="office-card">
+              <div class="office-city">Sindh | سندھ</div>
+              <div class="office-address">ECP Sindh Office, Karachi Administration Building, M.A. Jinnah Road, Karachi</div>
+              <div class="office-meta"><span>📞 021-99211970</span><span>📧 sindh@ecp.gov.pk</span></div>
+            </div>
+            <div class="office-card">
+              <div class="office-city">KPK | خیبرپختونخوا</div>
+              <div class="office-address">ECP KPK Office, Warsak Road, Peshawar</div>
+              <div class="office-meta"><span>📞 091-9213012</span><span>📧 kpk@ecp.gov.pk</span></div>
+            </div>
+            <div class="office-card">
+              <div class="office-city">Balochistan | بلوچستان</div>
+              <div class="office-address">ECP Balochistan Office, Zarghoon Road, Quetta</div>
+              <div class="office-meta"><span>📞 081-9201650</span><span>📧 balochistan@ecp.gov.pk</span></div>
+            </div>
+          </div>
+
+          <!-- Social Media -->
+          <div class="info-card">
+            <h3>📱 Social Media | سوشل میڈیا</h3>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a href="https://twitter.com/ECP_Pakistan" target="_blank" class="btn btn-outline" style="color:var(--green-dark);border-color:var(--green-accent);justify-content:flex-start">🐦 @ECP_Pakistan (Twitter/X)</a>
+              <a href="https://facebook.com/ElectionCommissionPakistan" target="_blank" class="btn btn-outline" style="color:var(--green-dark);border-color:var(--green-accent);justify-content:flex-start">📘 ElectionCommissionPakistan</a>
+              <a href="https://youtube.com" target="_blank" class="btn btn-outline" style="color:var(--green-dark);border-color:var(--green-accent);justify-content:flex-start">▶️ ECP Official YouTube</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="footer-bottom"><div class="container"><p>© 2024 Election Commission of Pakistan | پاکستان الیکشن کمیشن</p></div></div></footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const faqs = [
+      { q:'How do I register to vote? | ووٹر رجسٹریشن کیسے کریں؟', a:'You can register to vote online through the Pakistan EMS portal, SMS your CNIC to 8300, or visit your nearest NADRA office. You must be a Pakistani citizen aged 18 or above with a valid CNIC.' },
+      { q:'How do I find my polling station? | اپنا پولنگ اسٹیشن کیسے معلوم کریں؟', a:'Send your CNIC number to 8300 via SMS, visit the voter portal at ems.ecp.gov.pk, or call the helpline 0800-00227. You can also check the Voter Check page on this website.' },
+      { q:'What ID is required to vote? | ووٹنگ کے لیے کون سی شناخت ضروری ہے؟', a:'A valid CNIC (Computerized National Identity Card) issued by NADRA is required. Expired CNICs or other forms of ID are not accepted at polling stations.' },
+      { q:'Can overseas Pakistanis vote? | کیا بیرون ملک پاکستانی ووٹ ڈال سکتے ہیں؟', a:'Yes! Overseas Pakistanis can register and vote through the overseas voting portal. They need a valid CNIC/NICOP and must complete NADRA verification online.' },
+      { q:'How do I file a complaint against election fraud? | دھاندلی کی شکایت کیسے کریں؟', a:'Use the Complaint Portal on this website, call the helpline 0800-00227, or visit your nearest ECP district office. All complaints receive a unique tracking ID.' },
+      { q:'How are votes counted? | ووٹوں کی گنتی کیسے ہوتی ہے؟', a:'Votes are counted at the polling station under the supervision of a Presiding Officer. Results are compiled in Form-45 and submitted to the Returning Officer who publishes Form-47.' },
+    ];
+
+    document.getElementById('faqList').innerHTML = faqs.map((f,i) => `
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(${i})">
+          <span>${f.q}</span>
+          <span class="faq-toggle" id="toggle${i}">+</span>
+        </div>
+        <div class="faq-a" id="faqA${i}">${f.a}</div>
+      </div>`).join('');
+
+    function toggleFAQ(i) {
+      const a = document.getElementById(`faqA${i}`);
+      const t = document.getElementById(`toggle${i}`);
+      a.classList.toggle('open');
+      t.classList.toggle('open');
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = document.getElementById('sendBtn');
+      EMS.Loader.show(btn);
+      await new Promise(r => setTimeout(r, 1200)); // Simulate send
+      document.getElementById('formAlert').innerHTML = `
+        <div class="alert alert-success">✅ Message sent successfully! ECP will respond within 2-3 working days.<br>
+        <span style="font-family:var(--font-ur)">آپ کا پیغام موصول ہو گیا۔ ای سی پی 2-3 کام کے دنوں میں جواب دے گا۔</span></div>`;
+      document.getElementById('contactForm').reset();
+      EMS.Loader.hide(btn);
+    });
+
+    EMS.formatCNIC(document.getElementById('cnic'));
+    document.getElementById('navHamburger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', scrollY > 50));
+  </script>
+</body>
+</html>

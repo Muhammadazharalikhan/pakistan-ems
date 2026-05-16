@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Political Parties | Pakistan EMS</title>
+  <meta name="description" content="All registered political parties in Pakistan - Election Commission of Pakistan">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .page-hero{background:linear-gradient(135deg,var(--green-dark),#0d2b1a);color:#fff;padding:80px 0 50px}
+    .page-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:8px}
+    .subtitle-ur{font-family:var(--font-ur);font-size:1.2rem;color:rgba(255,255,255,.7)}
+    .parties-body{background:var(--gray-100);padding:40px 0;min-height:60vh}
+    .filter-bar{background:#fff;border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap;border:1px solid var(--gray-200);align-items:center}
+    .filter-bar input{flex:1;min-width:220px;padding:9px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:.875rem;font-family:var(--font-en)}
+    .filter-bar input:focus{outline:none;border-color:var(--green-accent)}
+    .view-toggle{display:flex;gap:4px;background:var(--gray-100);padding:4px;border-radius:8px}
+    .view-btn{padding:6px 14px;border:none;border-radius:6px;cursor:pointer;font-size:.8rem;font-weight:600;background:transparent;color:var(--gray-600);font-family:var(--font-en);transition:.2s}
+    .view-btn.active{background:#fff;color:var(--green-dark);box-shadow:0 2px 6px rgba(0,0,0,.1)}
+    .parties-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+    .party-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-xl);padding:0;overflow:hidden;transition:all .3s}
+    .party-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .party-card-top{padding:24px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--gray-100)}
+    .party-logo-box{width:64px;height:64px;border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:#fff;flex-shrink:0}
+    .party-abbr-text{font-size:.75rem;font-weight:900;text-align:center;line-height:1;margin-top:2px}
+    .party-full-name{font-size:.95rem;font-weight:800;color:var(--green-dark);line-height:1.3;margin-bottom:4px}
+    .party-full-name-ur{font-family:var(--font-ur);font-size:.82rem;color:var(--gray-500)}
+    .party-card-body{padding:18px 24px}
+    .party-stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+    .p-stat{text-align:center;background:var(--gray-100);border-radius:8px;padding:10px 6px}
+    .p-stat-val{font-size:1.1rem;font-weight:900;color:var(--green-dark)}
+    .p-stat-lbl{font-size:.65rem;color:var(--gray-400);margin-top:2px}
+    .party-meta{display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:var(--gray-600)}
+    .party-meta-row{display:flex;gap:6px;align-items:flex-start}
+    .party-meta-label{color:var(--gray-400);min-width:70px}
+    .ecp-reg{display:inline-flex;align-items:center;gap:4px;background:rgba(39,174,96,.1);color:var(--green-dark);padding:2px 8px;border-radius:50px;font-size:.68rem;font-weight:700}
+    .party-card-footer{padding:14px 20px;border-top:1px solid var(--gray-100);display:flex;gap:8px}
+    /* Table view */
+    .parties-table-wrap{background:#fff;border-radius:var(--radius-lg);border:1px solid var(--gray-200);overflow:hidden}
+    .party-flag{width:6px;height:100%;border-radius:3px;display:inline-block;margin-right:10px;vertical-align:middle}
+    .parliament-viz{background:#fff;border-radius:var(--radius-xl);padding:28px;margin-bottom:28px;border:1px solid var(--gray-200)}
+    .parliament-viz h2{font-size:1.2rem;font-weight:800;color:var(--green-dark);margin-bottom:4px}
+    .parl-bar{display:flex;height:40px;border-radius:50px;overflow:hidden;margin:20px 0}
+    .parl-seg{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:800;transition:flex .5s;cursor:pointer;position:relative}
+    .parl-seg:hover{filter:brightness(1.1)}
+    .parl-legend{display:flex;flex-wrap:wrap;gap:10px}
+    .legend-item{display:flex;align-items:center;gap:6px;font-size:.78rem}
+    .legend-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand"><div class="brand-flag"><div class="flag-green"></div><div class="flag-white"></div></div><div class="brand-text"><span class="brand-en">Pakistan EMS</span><span class="brand-ur">الیکشن مینجمنٹ سسٹم</span></div></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="elections.html" class="nav-link">Elections | انتخابات</a></li>
+        <li><a href="results.html" class="nav-link">Results | نتائج</a></li>
+        <li><a href="candidates.html" class="nav-link">Candidates | امیدوار</a></li>
+        <li><a href="parties.html" class="nav-link active">Parties | جماعتیں</a></li>
+        <li><a href="complaints.html" class="nav-link">Complaints</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+        <button class="nav-hamburger" id="navHamburger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="hero-badge" style="margin-bottom:16px">🏛️ ECP Registered Parties</div>
+      <h1>Political Parties | سیاسی جماعتیں</h1>
+      <p class="subtitle-ur">پاکستان کی رجسٹرڈ سیاسی جماعتیں</p>
+      <p style="color:rgba(255,255,255,.65);margin-top:8px">All political parties registered with the Election Commission of Pakistan</p>
+    </div>
+  </div>
+
+  <div class="parties-body">
+    <div class="container">
+
+      <!-- Parliament Visualization -->
+      <div class="parliament-viz">
+        <h2>🏛️ National Assembly — Current Seat Distribution (2024)</h2>
+        <p style="font-size:.82rem;color:var(--gray-600)">قومی اسمبلی نشستیں — Total 336 seats</p>
+        <div class="parl-bar" id="parlBar"></div>
+        <div class="parl-legend" id="parlLegend"></div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <input type="search" id="searchParty" placeholder="🔍 Search party name or abbreviation...">
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')">⊞ Grid</button>
+          <button class="view-btn" id="listViewBtn" onclick="setView('list')">☰ List</button>
+        </div>
+      </div>
+
+      <div id="partiesContainer"></div>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="footer-bottom"><div class="container"><p>© 2024 Election Commission of Pakistan</p></div></div></footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const partiesData = [
+      { id:1, name:'Pakistan Tehreek-e-Insaf', name_ur:'پاکستان تحریک انصاف', abbr:'PTI', color:'#E94C3D', founded:1996, chairman:'Imran Khan', hq:'Islamabad', seats:93, votes:22000000, members:12000000, ecp:'2013-0001', ideology:'Conservative, Populist' },
+      { id:2, name:'Pakistan Muslim League (N)', name_ur:'پاکستان مسلم لیگ ن', abbr:'PMLN', color:'#006400', founded:1988, chairman:'Nawaz Sharif', hq:'Lahore', seats:80, votes:16000000, members:9000000, ecp:'1988-0002', ideology:'Centre-Right, Conservative' },
+      { id:3, name:'Pakistan Peoples Party', name_ur:'پاکستان پیپلز پارٹی', abbr:'PPP', color:'#A52A2A', founded:1967, chairman:'Bilawal Bhutto Zardari', hq:'Islamabad', seats:54, votes:11000000, members:7500000, ecp:'1970-0003', ideology:'Social Democracy, Left-Centre' },
+      { id:4, name:'Muttahida Qaumi Movement', name_ur:'متحدہ قومی موومنٹ', abbr:'MQM-P', color:'#008080', founded:1984, chairman:'Dr. Khalid Maqbool Siddiqui', hq:'Karachi', seats:17, votes:2800000, members:2500000, ecp:'1990-0004', ideology:'Ethnic, Liberal' },
+      { id:5, name:'Jamiat Ulema-e-Islam (F)', name_ur:'جمعیت علمائے اسلام فضل', abbr:'JUI-F', color:'#2E8B57', founded:1945, chairman:'Fazlur Rehman', hq:'Peshawar', seats:14, votes:3200000, members:4000000, ecp:'1972-0005', ideology:'Islamist, Conservative' },
+      { id:6, name:'Awami National Party', name_ur:'عوامی نیشنل پارٹی', abbr:'ANP', color:'#DC143C', founded:1986, chairman:'Asfandyar Wali Khan', hq:'Peshawar', seats:2, votes:850000, members:1200000, ecp:'1988-0006', ideology:'Pashtun Nationalism, Left' },
+      { id:7, name:'Balochistan Awami Party', name_ur:'بلوچستان عوامی پارٹی', abbr:'BAP', color:'#9B59B6', founded:2018, chairman:'Khalid Magsi', hq:'Quetta', seats:5, votes:620000, members:500000, ecp:'2018-0007', ideology:'Baloch Nationalism, Centre' },
+      { id:8, name:'Pakistan Muslim League (Q)', name_ur:'پاکستان مسلم لیگ ق', abbr:'PML-Q', color:'#F39C12', founded:2001, chairman:'Chaudhry Shujaat Hussain', hq:'Gujrat', seats:3, votes:480000, members:800000, ecp:'2001-0008', ideology:'Moderate, Conservative' },
+    ];
+
+    let viewMode = 'grid';
+
+    function setView(mode) {
+      viewMode = mode;
+      document.getElementById('gridViewBtn').classList.toggle('active', mode==='grid');
+      document.getElementById('listViewBtn').classList.toggle('active', mode==='list');
+      renderParties();
+    }
+
+    function getFiltered() {
+      const search = document.getElementById('searchParty').value.toLowerCase();
+      return partiesData.filter(p => !search || p.name.toLowerCase().includes(search) || p.abbr.toLowerCase().includes(search) || p.name_ur.includes(search));
+    }
+
+    function renderParties() {
+      const list = getFiltered();
+      const container = document.getElementById('partiesContainer');
+
+      if (viewMode === 'grid') {
+        container.innerHTML = `<div class="parties-grid">${list.map(p => `
+          <div class="party-card">
+            <div class="party-card-top">
+              <div class="party-logo-box" style="background:${p.color}">
+                <div>
+                  <div style="font-size:.85rem;font-weight:900">${p.abbr}</div>
+                </div>
+              </div>
+              <div>
+                <div class="party-full-name">${p.name}</div>
+                <div class="party-full-name-ur">${p.name_ur}</div>
+                <span class="ecp-reg">✅ ECP Registered</span>
+              </div>
+            </div>
+            <div class="party-card-body">
+              <div class="party-stat-row">
+                <div class="p-stat"><div class="p-stat-val">${p.seats}</div><div class="p-stat-lbl">NA Seats</div></div>
+                <div class="p-stat"><div class="p-stat-val">${(p.votes/1e6).toFixed(1)}M</div><div class="p-stat-lbl">Votes 2024</div></div>
+                <div class="p-stat"><div class="p-stat-val">${(p.members/1e6).toFixed(1)}M</div><div class="p-stat-lbl">Members</div></div>
+              </div>
+              <div class="party-meta">
+                <div class="party-meta-row"><span class="party-meta-label">📅 Founded</span><span>${p.founded}</span></div>
+                <div class="party-meta-row"><span class="party-meta-label">👤 Chairman</span><span>${p.chairman}</span></div>
+                <div class="party-meta-row"><span class="party-meta-label">📍 HQ</span><span>${p.hq}</span></div>
+                <div class="party-meta-row"><span class="party-meta-label">🏛️ Ideology</span><span>${p.ideology}</span></div>
+              </div>
+            </div>
+            <div class="party-card-footer">
+              <a href="candidates.html?party=${encodeURIComponent(p.abbr)}" class="btn btn-primary" style="flex:1;justify-content:center;padding:9px;font-size:.82rem">👤 Candidates</a>
+              <a href="results.html" class="btn btn-outline" style="flex:1;justify-content:center;padding:9px;font-size:.82rem;color:var(--green-dark);border-color:var(--green-accent)">📊 Results</a>
+            </div>
+          </div>`).join('')}</div>`;
+      } else {
+        container.innerHTML = `<div class="parties-table-wrap"><table class="data-table">
+          <thead><tr><th>Party</th><th>Chairman</th><th>Founded</th><th>NA Seats</th><th>Votes 2024</th><th>HQ</th><th>ECP Reg.</th></tr></thead>
+          <tbody>${list.map(p=>`
+            <tr>
+              <td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${p.color};margin-right:8px;vertical-align:middle"></span><strong>${p.abbr}</strong><br><small style="color:var(--gray-500)">${p.name}</small></td>
+              <td>${p.chairman}</td>
+              <td>${p.founded}</td>
+              <td><strong style="color:var(--green-dark)">${p.seats}</strong></td>
+              <td>${(p.votes/1e6).toFixed(1)}M</td>
+              <td>${p.hq}</td>
+              <td style="font-size:.75rem">${p.ecp}</td>
+            </tr>`).join('')}
+          </tbody></table></div>`;
+      }
+    }
+
+    function renderParliament() {
+      const total = partiesData.reduce((s,p)=>s+p.seats,0);
+      const bar = document.getElementById('parlBar');
+      const legend = document.getElementById('parlLegend');
+      bar.innerHTML = partiesData.map(p=>`<div class="parl-seg" style="flex:${p.seats};background:${p.color}" title="${p.name}: ${p.seats} seats">${p.seats>8?p.abbr:''}</div>`).join('');
+      legend.innerHTML = partiesData.map(p=>`<div class="legend-item"><div class="legend-dot" style="background:${p.color}"></div><span><strong>${p.abbr}</strong> ${p.seats}</span></div>`).join('');
+    }
+
+    document.getElementById('searchParty').addEventListener('input', renderParties);
+    document.getElementById('navHamburger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', scrollY > 50));
+
+    // Try live API
+    EMS.api.get('/parties').then(res => {
+      if (res.data.parties?.length) { /* swap demo with real */ }
+    }).catch(()=>{}).finally(()=>{ renderParties(); renderParliament(); });
+  </script>
+</body>
+</html>

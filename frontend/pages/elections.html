@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Elections | Pakistan EMS</title>
+  <meta name="description" content="View all scheduled and past elections in Pakistan - National and Provincial Assembly elections">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .page-hero { background:linear-gradient(135deg,var(--green-dark),#0d2b1a); color:#fff; padding:80px 0 50px; }
+    .page-hero h1 { font-size:clamp(2rem,4vw,3rem); font-weight:900; margin-bottom:8px; }
+    .page-hero .subtitle-ur { font-family:var(--font-ur); font-size:1.2rem; color:rgba(255,255,255,.7); margin-bottom:12px; }
+    .page-hero p { color:rgba(255,255,255,.65); font-size:1rem; }
+    .elections-body { background:var(--gray-100); padding:40px 0; min-height:60vh; }
+    .filter-strip { background:#fff; border-radius:var(--radius-lg); padding:20px; margin-bottom:28px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; border:1px solid var(--gray-200); }
+    .filter-strip select, .filter-strip input { padding:9px 14px; border:1.5px solid var(--gray-200); border-radius:var(--radius-md); font-size:.875rem; font-family:var(--font-en); color:var(--gray-800); background:#fff; }
+    .filter-strip select:focus, .filter-strip input:focus { outline:none; border-color:var(--green-accent); }
+    .filter-strip input { flex:1; min-width:200px; }
+    .elections-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:20px; }
+    .election-card { background:#fff; border-radius:var(--radius-lg); border:1px solid var(--gray-200); overflow:hidden; transition:all .3s; }
+    .election-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+    .election-card-top { padding:22px 22px 16px; border-bottom:1px solid var(--gray-200); }
+    .election-type-tag { display:inline-flex; align-items:center; gap:6px; font-size:.72rem; font-weight:700; padding:4px 12px; border-radius:50px; margin-bottom:12px; }
+    .tag-national { background:rgba(10,79,46,.1); color:var(--green-dark); }
+    .tag-provincial { background:rgba(212,172,13,.12); color:#7a5c00; }
+    .tag-senate { background:rgba(41,128,185,.1); color:#1a5f8b; }
+    .tag-local { background:rgba(155,89,182,.1); color:#6c3483; }
+    .election-title { font-size:1.05rem; font-weight:800; color:var(--green-dark); line-height:1.3; margin-bottom:6px; }
+    .election-title-ur { font-family:var(--font-ur); font-size:.9rem; color:var(--gray-600); margin-bottom:12px; }
+    .election-card-body { padding:16px 22px; }
+    .election-meta { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    .meta-item { display:flex; flex-direction:column; }
+    .meta-label { font-size:.68rem; font-weight:600; color:var(--gray-400); text-transform:uppercase; letter-spacing:.05em; margin-bottom:2px; }
+    .meta-value { font-size:.85rem; font-weight:600; color:var(--gray-800); }
+    .election-status { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border-radius:50px; font-size:.72rem; font-weight:700; }
+    .status-upcoming  { background:rgba(41,128,185,.1);  color:#1a5f8b; }
+    .status-active    { background:rgba(39,174,96,.1);   color:#1a7a46; }
+    .status-completed { background:rgba(108,117,125,.1); color:var(--gray-600); }
+    .status-published { background:rgba(212,172,13,.1);  color:#7a5c00; }
+    .election-card-footer { padding:14px 22px; border-top:1px solid var(--gray-200); display:flex; gap:10px; }
+    .countdown-box { background:linear-gradient(135deg,var(--green-dark),var(--green-light)); color:#fff; border-radius:var(--radius-lg); padding:24px; margin-bottom:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
+    .countdown-title { font-size:1.1rem; font-weight:700; }
+    .countdown-sub { font-size:.85rem; opacity:.75; margin-top:4px; }
+    .countdown-timer { display:flex; gap:16px; }
+    .timer-unit { text-align:center; background:rgba(255,255,255,.15); border-radius:10px; padding:12px 16px; min-width:64px; }
+    .timer-num { font-size:1.8rem; font-weight:900; display:block; line-height:1; }
+    .timer-label { font-size:.65rem; opacity:.7; margin-top:4px; }
+    .empty-state { text-align:center; padding:60px 20px; }
+    .empty-state .icon { font-size:4rem; margin-bottom:16px; }
+    @media(max-width:640px) { .countdown-timer { gap:8px; } .timer-unit { min-width:52px; padding:10px; } .timer-num { font-size:1.4rem; } }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand">
+        <div class="brand-flag"><div class="flag-green"></div><div class="flag-white"></div></div>
+        <div class="brand-text"><span class="brand-en">Pakistan EMS</span><span class="brand-ur">الیکشن مینجمنٹ سسٹم</span></div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="elections.html" class="nav-link active">Elections | انتخابات</a></li>
+        <li><a href="results.html" class="nav-link">Results | نتائج</a></li>
+        <li><a href="constituencies.html" class="nav-link">Constituencies | حلقے</a></li>
+        <li><a href="news.html" class="nav-link">News | خبریں</a></li>
+        <li><a href="complaints.html" class="nav-link">Complaints | شکایات</a></li>
+        <li><a href="contact.html" class="nav-link">Contact | رابطہ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+        <button class="nav-hamburger" id="navHamburger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="page-hero">
+    <div class="container">
+      <div class="hero-badge" style="margin-bottom:16px">🗳️ Election Commission of Pakistan</div>
+      <h1>Elections | انتخابات</h1>
+      <p class="subtitle-ur">پاکستان کے تمام قومی اور صوبائی انتخابات</p>
+      <p>All scheduled, active, and completed elections — National and Provincial Assemblies</p>
+    </div>
+  </div>
+
+  <div class="elections-body">
+    <div class="container">
+
+      <!-- Countdown to Next Election -->
+      <div class="countdown-box" id="countdownBox" style="display:none">
+        <div>
+          <div class="countdown-title">⏰ Next Election</div>
+          <div id="nextElectionName" style="font-size:1.2rem;font-weight:800;margin:4px 0">—</div>
+          <div class="countdown-sub" id="nextElectionDate">Loading...</div>
+        </div>
+        <div class="countdown-timer">
+          <div class="timer-unit"><span class="timer-num" id="cDays">00</span><div class="timer-label">DAYS</div></div>
+          <div class="timer-unit"><span class="timer-num" id="cHours">00</span><div class="timer-label">HRS</div></div>
+          <div class="timer-unit"><span class="timer-num" id="cMins">00</span><div class="timer-label">MIN</div></div>
+          <div class="timer-unit"><span class="timer-num" id="cSecs">00</span><div class="timer-label">SEC</div></div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-strip">
+        <input type="search" id="searchInput" placeholder="🔍 Search elections...">
+        <select id="typeFilter">
+          <option value="">All Types</option>
+          <option value="GENERAL">General | عام انتخابات</option>
+          <option value="BY_ELECTION">By-Election | ضمنی انتخاب</option>
+          <option value="SENATE">Senate | سینیٹ</option>
+          <option value="LOCAL">Local Bodies | بلدیاتی</option>
+        </select>
+        <select id="statusFilter">
+          <option value="">All Status</option>
+          <option value="UPCOMING">Upcoming | آئندہ</option>
+          <option value="VOTING_OPEN">Voting Open | ووٹنگ جاری</option>
+          <option value="RESULTS_PUBLISHED">Results Published | نتائج شائع</option>
+          <option value="COMPLETED">Completed | مکمل</option>
+        </select>
+        <select id="yearFilter">
+          <option value="">All Years</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2018">2018</option>
+        </select>
+      </div>
+
+      <!-- Summary chips -->
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px" id="summaryChips">
+        <div class="status-chip" style="background:#fff;border:1px solid var(--gray-200);border-radius:50px;padding:6px 16px;font-size:.8rem;font-weight:600;color:var(--gray-700)">📊 Total: <span id="totalCount">—</span></div>
+        <div class="status-chip" style="background:rgba(39,174,96,.08);border:1px solid rgba(39,174,96,.2);border-radius:50px;padding:6px 16px;font-size:.8rem;font-weight:600;color:var(--green-dark)">🟢 Active: <span id="activeCount">—</span></div>
+        <div class="status-chip" style="background:rgba(41,128,185,.08);border:1px solid rgba(41,128,185,.2);border-radius:50px;padding:6px 16px;font-size:.8rem;font-weight:600;color:#1a5f8b">📅 Upcoming: <span id="upcomingCount">—</span></div>
+      </div>
+
+      <!-- Elections Grid -->
+      <div class="elections-grid" id="electionsGrid">
+        <div class="empty-state"><div class="icon">⏳</div><p>Loading elections...</p></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-bottom"><div class="container"><p>© 2024 Election Commission of Pakistan | پاکستان الیکشن کمیشن</p></div></div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const typeColors = { GENERAL:'tag-national', BY_ELECTION:'tag-provincial', SENATE:'tag-senate', LOCAL:'tag-local' };
+    const statusMap  = { DRAFT:'status-completed', UPCOMING:'status-upcoming', NOMINATION_OPEN:'status-upcoming', SCRUTINY:'status-upcoming', VOTING_OPEN:'status-active', COUNTING:'status-active', RESULTS_PUBLISHED:'status-published', COMPLETED:'status-completed' };
+    const statusLabel = { DRAFT:'Draft', UPCOMING:'Upcoming', NOMINATION_OPEN:'Nominations Open', SCRUTINY:'Scrutiny', VOTING_OPEN:'🔴 Voting Open', COUNTING:'Counting', RESULTS_PUBLISHED:'Results Published', COMPLETED:'Completed' };
+
+    let allElections = [];
+
+    async function loadElections() {
+      try {
+        const res = await EMS.api.get('/elections/schedule');
+        allElections = res.data.schedule || [];
+        renderElections(allElections);
+        updateCounts(allElections);
+        setupCountdown(allElections);
+      } catch (err) {
+        document.getElementById('electionsGrid').innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1">
+            <div class="icon">⚠️</div>
+            <h3>Could not load elections</h3>
+            <p style="color:var(--gray-500);margin-top:8px">Make sure the backend server is running at localhost:5000</p>
+            <p style="color:var(--gray-400);font-size:.82rem;margin-top:4px">${err.message}</p>
+          </div>`;
+        // Show demo data when API unavailable
+        showDemoData();
+      }
+    }
+
+    function showDemoData() {
+      const demo = [
+        { id:1, title:'General Elections 2024', title_ur:'عام انتخابات 2024', election_type:'GENERAL', status:'RESULTS_PUBLISHED', voting_start:'2024-02-08T08:00:00', voting_end:'2024-02-08T17:00:00', total_constituencies:859, total_votes:60000000 },
+        { id:2, title:'NA-251 Turbat By-Election', title_ur:'این اے-251 تربت ضمنی انتخاب', election_type:'BY_ELECTION', status:'UPCOMING', voting_start:'2024-04-15T08:00:00', voting_end:'2024-04-15T17:00:00', total_constituencies:1, total_votes:0 },
+        { id:3, title:'Senate Elections 2024', title_ur:'سینیٹ انتخابات 2024', election_type:'SENATE', status:'COMPLETED', voting_start:'2024-03-02T08:00:00', voting_end:'2024-03-02T17:00:00', total_constituencies:48, total_votes:1100 },
+        { id:4, title:'Punjab Local Bodies Elections', title_ur:'پنجاب بلدیاتی انتخابات', election_type:'LOCAL', status:'VOTING_OPEN', voting_start:'2024-04-20T07:00:00', voting_end:'2024-04-20T17:00:00', total_constituencies:315, total_votes:0 },
+        { id:5, title:'KPK Provincial Assembly 2024', title_ur:'خیبرپختونخوا صوبائی اسمبلی 2024', election_type:'GENERAL', status:'UPCOMING', voting_start:'2024-05-12T08:00:00', voting_end:'2024-05-12T17:00:00', total_constituencies:115, total_votes:0 },
+        { id:6, title:'General Elections 2018', title_ur:'عام انتخابات 2018', election_type:'GENERAL', status:'COMPLETED', voting_start:'2018-07-25T08:00:00', voting_end:'2018-07-25T17:00:00', total_constituencies:859, total_votes:53000000 },
+      ];
+      allElections = demo;
+      renderElections(demo);
+      updateCounts(demo);
+      setupCountdown(demo);
+    }
+
+    function renderElections(list) {
+      const grid = document.getElementById('electionsGrid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="icon">🗳️</div><h3>No elections found</h3><p>Try adjusting the filters</p></div>';
+        return;
+      }
+      grid.innerHTML = list.map(e => `
+        <div class="election-card">
+          <div class="election-card-top">
+            <div>
+              <span class="election-type-tag ${typeColors[e.election_type]||'tag-national'}">${e.election_type.replace('_',' ')}</span>
+              <span class="election-status ${statusMap[e.status]||'status-completed'}" style="float:right;margin-top:2px">${statusLabel[e.status]||e.status}</span>
+            </div>
+            <div class="election-title">${e.title}</div>
+            <div class="election-title-ur">${e.title_ur||''}</div>
+          </div>
+          <div class="election-card-body">
+            <div class="election-meta">
+              <div class="meta-item"><div class="meta-label">📅 Polling Date</div><div class="meta-value">${EMS.formatDate(e.voting_start)}</div></div>
+              <div class="meta-item"><div class="meta-label">⏰ Polling Hours</div><div class="meta-value">${formatTime(e.voting_start)} – ${formatTime(e.voting_end)}</div></div>
+              <div class="meta-item"><div class="meta-label">📍 Constituencies</div><div class="meta-value">${(e.total_constituencies||0).toLocaleString()}</div></div>
+              <div class="meta-item"><div class="meta-label">🗳️ Total Votes</div><div class="meta-value">${(e.total_votes||0).toLocaleString()}</div></div>
+            </div>
+          </div>
+          <div class="election-card-footer">
+            <a href="results.html?election=${e.id}" class="btn btn-primary" style="flex:1;justify-content:center;padding:10px;font-size:.85rem">📊 Results</a>
+            <a href="candidates.html?election=${e.id}" class="btn btn-outline" style="flex:1;justify-content:center;padding:10px;font-size:.85rem;color:var(--green-dark);border-color:var(--green-accent)">👤 Candidates</a>
+          </div>
+        </div>`).join('');
+    }
+
+    function formatTime(dt) { if (!dt) return '—'; return new Date(dt).toLocaleTimeString('en-PK', { hour:'2-digit', minute:'2-digit' }); }
+
+    function updateCounts(list) {
+      document.getElementById('totalCount').textContent    = list.length;
+      document.getElementById('activeCount').textContent   = list.filter(e => e.status === 'VOTING_OPEN').length;
+      document.getElementById('upcomingCount').textContent = list.filter(e => e.status === 'UPCOMING' || e.status === 'NOMINATION_OPEN').length;
+    }
+
+    function setupCountdown(list) {
+      const upcoming = list.filter(e => ['UPCOMING','NOMINATION_OPEN'].includes(e.status) && e.voting_start).sort((a,b) => new Date(a.voting_start) - new Date(b.voting_start))[0];
+      if (!upcoming) return;
+      document.getElementById('countdownBox').style.display = 'flex';
+      document.getElementById('nextElectionName').textContent = upcoming.title;
+      document.getElementById('nextElectionDate').textContent = 'Polling: ' + EMS.formatDateTime(upcoming.voting_start);
+      function tick() {
+        const diff = new Date(upcoming.voting_start) - new Date();
+        if (diff <= 0) { clearInterval(timer); return; }
+        const d = Math.floor(diff/864e5), h = Math.floor((diff%864e5)/36e5), m = Math.floor((diff%36e5)/6e4), s = Math.floor((diff%6e4)/1e3);
+        document.getElementById('cDays').textContent  = String(d).padStart(2,'0');
+        document.getElementById('cHours').textContent = String(h).padStart(2,'0');
+        document.getElementById('cMins').textContent  = String(m).padStart(2,'0');
+        document.getElementById('cSecs').textContent  = String(s).padStart(2,'0');
+      }
+      tick(); const timer = setInterval(tick, 1000);
+    }
+
+    function filterElections() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const type   = document.getElementById('typeFilter').value;
+      const status = document.getElementById('statusFilter').value;
+      const year   = document.getElementById('yearFilter').value;
+      const filtered = allElections.filter(e => {
+        if (search && !e.title.toLowerCase().includes(search)) return false;
+        if (type   && e.election_type !== type) return false;
+        if (status && e.status !== status) return false;
+        if (year   && !e.voting_start?.startsWith(year)) return false;
+        return true;
+      });
+      renderElections(filtered);
+    }
+
+    ['searchInput','typeFilter','statusFilter','yearFilter'].forEach(id => document.getElementById(id).addEventListener('input', filterElections));
+
+    document.getElementById('navHamburger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', scrollY > 50));
+    loadElections();
+  </script>
+</body>
+</html>

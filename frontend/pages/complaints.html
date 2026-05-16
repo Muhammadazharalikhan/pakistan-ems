@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Complaint Portal | Pakistan EMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .page-header { background:linear-gradient(135deg,var(--green-dark),#0d2b1a); color:#fff; padding:80px 0 40px; }
+    .page-header h1 { font-size:2.2rem; font-weight:900; margin-bottom:8px; }
+    .complaints-body { background:var(--gray-100); padding:40px 0; min-height:60vh; }
+    .complaints-layout { display:grid; grid-template-columns:380px 1fr; gap:24px; }
+    .complaint-form-card { background:#fff; border-radius:var(--radius-lg); padding:28px; border:1px solid var(--gray-200); position:sticky; top:20px; height:fit-content; }
+    .complaint-form-card h2 { font-size:1.1rem; font-weight:700; color:var(--green-dark); margin-bottom:20px; }
+    .track-card { background:#fff; border-radius:var(--radius-lg); padding:28px; border:1px solid var(--gray-200); }
+    .track-card h2 { font-size:1.1rem; font-weight:700; color:var(--green-dark); margin-bottom:20px; }
+    .track-input-row { display:flex; gap:10px; }
+    .complaint-list { display:flex; flex-direction:column; gap:12px; margin-top:20px; }
+    .complaint-item { background:var(--gray-100); border-radius:var(--radius-md); padding:16px; border:1px solid var(--gray-200); transition:all .2s; }
+    .complaint-item:hover { box-shadow:var(--shadow-sm); }
+    .complaint-tracking { font-size:.75rem; font-weight:700; color:var(--green-dark); background:rgba(39,174,96,.1); padding:2px 8px; border-radius:50px; }
+    .complaint-subject { font-size:.95rem; font-weight:700; color:var(--gray-800); margin:6px 0 2px; }
+    .complaint-meta { font-size:.78rem; color:var(--gray-500); display:flex; gap:12px; flex-wrap:wrap; }
+    .complaint-result-card { background:#fff; border-radius:var(--radius-lg); padding:24px; border:1px solid var(--gray-200); margin-top:16px; }
+    .status-timeline { margin-top:16px; }
+    .status-step { display:flex; gap:12px; margin-bottom:16px; }
+    .status-dot-col { display:flex; flex-direction:column; align-items:center; }
+    .s-dot { width:12px; height:12px; border-radius:50%; background:var(--gray-300); flex-shrink:0; }
+    .s-dot.done { background:var(--green-accent); }
+    .s-line { width:2px; flex:1; background:var(--gray-200); margin:2px 0; }
+    .s-line.done { background:var(--green-accent); }
+    @media(max-width:900px) { .complaints-layout { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar" style="position:relative;background:var(--green-dark)">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand"><div class="brand-flag"><div class="flag-green"></div><div class="flag-white"></div></div><div class="brand-text"><span class="brand-en">Pakistan EMS</span></div></a>
+      <div style="margin-left:auto;display:flex;gap:10px"><a href="../index.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4)">← Home</a></div>
+    </div>
+  </nav>
+  <div class="page-header">
+    <div class="container">
+      <h1>📣 Complaint Portal</h1>
+      <p style="font-family:var(--font-ur);font-size:1.1rem;opacity:.75">شکایت پورٹل</p>
+      <p style="opacity:.7;margin-top:8px">Report election irregularities to the Election Commission of Pakistan</p>
+    </div>
+  </div>
+  <div class="complaints-body">
+    <div class="container">
+      <div class="complaints-layout">
+        <!-- Complaint Form -->
+        <div>
+          <div class="complaint-form-card">
+            <h2>📝 File a Complaint | شکایت درج کریں</h2>
+            <div id="formAlert"></div>
+            <form id="complaintForm">
+              <div class="form-group">
+                <label>Category | زمرہ</label>
+                <select id="category" class="form-control" required>
+                  <option value="">Select Category</option>
+                  <option value="RIGGING">Rigging | دھاندلی</option>
+                  <option value="FAKE_VOTES">Fake Votes | جعلی ووٹ</option>
+                  <option value="HARASSMENT">Harassment | ہراسگی</option>
+                  <option value="CANDIDATE_CONDUCT">Candidate Conduct | امیدوار کا طرز عمل</option>
+                  <option value="POLLING_STATION">Polling Station Issue | پولنگ اسٹیشن</option>
+                  <option value="PROCEDURAL">Procedural Violation | طریقہ کار کی خلاف ورزی</option>
+                  <option value="MEDIA">Media Bias | میڈیا تعصب</option>
+                  <option value="OTHER">Other | دیگر</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Subject | موضوع</label>
+                <input type="text" id="subject" class="form-control" placeholder="Brief subject of complaint" required>
+              </div>
+              <div class="form-group">
+                <label>Description | تفصیل</label>
+                <textarea id="description" class="form-control" rows="4" placeholder="Describe the incident in detail..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label>Description in Urdu (Optional) | اردو تفصیل</label>
+                <textarea id="descriptionUr" class="form-control" rows="3" placeholder="اردو میں تفصیل..." style="font-family:var(--font-ur);direction:rtl"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Related Election</label>
+                <select id="electionId" class="form-control">
+                  <option value="">Select Election (Optional)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Supporting Documents | دستاویزات</label>
+                <input type="file" id="documents" class="form-control" multiple accept=".jpg,.jpeg,.png,.pdf" style="padding:8px">
+                <span class="form-hint">Max 5 files, 10MB each (JPG, PNG, PDF)</span>
+              </div>
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="agreeDeclaration" required>
+                  I declare this complaint is truthful | میں اس شکایت کی صداقت کا اعلان کرتا ہوں
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary" id="submitComplaint" style="width:100%;justify-content:center">
+                Submit Complaint | شکایت جمع کریں
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Track & List -->
+        <div>
+          <!-- Track Complaint -->
+          <div class="track-card" style="margin-bottom:20px">
+            <h2>🔍 Track Your Complaint | شکایت ٹریک کریں</h2>
+            <div class="track-input-row">
+              <input type="text" id="trackingInput" class="form-control" placeholder="Enter tracking ID (e.g. ECP-1234567-ABCDE)">
+              <button class="btn btn-primary" id="trackBtn" style="white-space:nowrap">Track | تلاش</button>
+            </div>
+            <div id="trackResult"></div>
+          </div>
+
+          <!-- My Complaints -->
+          <div class="track-card">
+            <h2>📋 My Complaints | میری شکایات</h2>
+            <div id="myComplaints">
+              <div style="text-align:center;color:var(--gray-400);padding:20px">
+                <span style="font-size:2rem">📭</span>
+                <p>Login to view your complaints</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // Load elections for filter
+    async function loadElections() {
+      try {
+        const res = await EMS.api.get('/elections/schedule');
+        const sel = document.getElementById('electionId');
+        res.data.schedule.forEach(e => {
+          const opt = document.createElement('option');
+          opt.value = e.id; opt.textContent = e.title;
+          sel.appendChild(opt);
+        });
+      } catch (_) {}
+    }
+
+    // Submit complaint
+    document.getElementById('complaintForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!EMS.Auth.isLoggedIn()) { EMS.Toast.error('Please login to file a complaint'); window.location.href='login.html'; return; }
+      const btn = document.getElementById('submitComplaint');
+      EMS.Loader.show(btn);
+      document.getElementById('formAlert').innerHTML = '';
+      try {
+        const formData = new FormData();
+        formData.append('category',       document.getElementById('category').value);
+        formData.append('subject',        document.getElementById('subject').value);
+        formData.append('description',    document.getElementById('description').value);
+        formData.append('description_ur', document.getElementById('descriptionUr').value);
+        const eid = document.getElementById('electionId').value;
+        if (eid) formData.append('election_id', eid);
+        const files = document.getElementById('documents').files;
+        for (const f of files) formData.append('documents', f);
+
+        const res = await EMS.api.post('/complaints', formData, true);
+        document.getElementById('formAlert').innerHTML = `
+          <div class="alert alert-success">
+            ✅ Complaint filed successfully!<br>
+            <strong>Tracking ID: ${res.data.tracking_id}</strong><br>
+            <small>Keep this ID to track your complaint status</small>
+          </div>`;
+        document.getElementById('complaintForm').reset();
+        loadMyComplaints();
+      } catch (err) {
+        document.getElementById('formAlert').innerHTML = `<div class="alert alert-error">❌ ${err.message}</div>`;
+      } finally { EMS.Loader.hide(btn); }
+    });
+
+    // Track complaint
+    document.getElementById('trackBtn').addEventListener('click', async () => {
+      const id = document.getElementById('trackingInput').value.trim();
+      if (!id) { EMS.Toast.warning('Enter a tracking ID'); return; }
+      const resultEl = document.getElementById('trackResult');
+      resultEl.innerHTML = '<div style="padding:12px;color:var(--gray-500)">Searching...</div>';
+      try {
+        const res = await EMS.api.get(`/complaints/${id}`);
+        const c = res.data.complaint;
+        const statusColor = { PENDING:'warning', UNDER_REVIEW:'info', RESOLVED:'success', DISMISSED:'danger' };
+        const statusSteps = ['PENDING','UNDER_REVIEW','RESOLVED'];
+        const curStep = statusSteps.indexOf(c.status);
+        resultEl.innerHTML = `
+          <div class="complaint-result-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <span class="complaint-tracking">${c.tracking_id}</span>
+              <span class="badge badge-${statusColor[c.status]||'gray'}">${c.status.replace('_',' ')}</span>
+            </div>
+            <div class="complaint-subject">${c.subject}</div>
+            <div class="complaint-meta">
+              <span>📂 ${c.category.replace('_',' ')}</span>
+              <span>📅 ${EMS.formatDate(c.created_at)}</span>
+              ${c.election_title?`<span>🗳️ ${c.election_title}</span>`:''}
+            </div>
+            ${c.resolution ? `<div style="margin-top:12px;padding:12px;background:rgba(39,174,96,.1);border-radius:8px;font-size:.85rem"><strong>Resolution:</strong> ${c.resolution}</div>` : ''}
+            <div class="status-timeline">
+              ${statusSteps.map((step, i) => `
+                <div class="status-step">
+                  <div class="status-dot-col">
+                    <div class="s-dot ${i<=curStep?'done':''}"></div>
+                    ${i<statusSteps.length-1?`<div class="s-line ${i<curStep?'done':''}"></div>`:''}
+                  </div>
+                  <div style="font-size:.82rem;padding-bottom:12px">
+                    <strong style="color:${i<=curStep?'var(--green-dark)':'var(--gray-400)'}">${step.replace('_',' ')}</strong>
+                    ${i===curStep?`<div style="color:var(--gray-500);font-size:.75rem">Current status</div>`:''}
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      } catch (err) {
+        resultEl.innerHTML = `<div class="alert alert-error">❌ ${err.message || 'Complaint not found'}</div>`;
+      }
+    });
+
+    // Load my complaints if logged in
+    async function loadMyComplaints() {
+      if (!EMS.Auth.isLoggedIn()) return;
+      try {
+        const res = await EMS.api.get('/complaints?limit=10');
+        const el = document.getElementById('myComplaints');
+        if (!res.data.complaints.length) {
+          el.innerHTML = '<div style="text-align:center;color:var(--gray-400);padding:20px">No complaints filed yet</div>';
+          return;
+        }
+        const colors = { PENDING:'warning', UNDER_REVIEW:'info', RESOLVED:'success', DISMISSED:'danger', ESCALATED:'danger' };
+        el.innerHTML = '<div class="complaint-list">' + res.data.complaints.map(c => `
+          <div class="complaint-item">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="complaint-tracking">${c.tracking_id}</span>
+              <span class="badge badge-${colors[c.status]||'gray'}">${c.status.replace('_',' ')}</span>
+            </div>
+            <div class="complaint-subject">${c.subject}</div>
+            <div class="complaint-meta">
+              <span>📂 ${c.category.replace('_',' ')}</span>
+              <span>📅 ${EMS.formatDate(c.created_at)}</span>
+            </div>
+          </div>`).join('') + '</div>';
+      } catch (_) {}
+    }
+
+    loadElections();
+    loadMyComplaints();
+  </script>
+</body>
+</html>

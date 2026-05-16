@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Candidates | Pakistan EMS</title>
+  <meta name="description" content="Browse all approved election candidates in Pakistan">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    .page-hero{background:linear-gradient(135deg,var(--green-dark),#0d2b1a);color:#fff;padding:80px 0 50px}
+    .page-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:8px}
+    .subtitle-ur{font-family:var(--font-ur);font-size:1.2rem;color:rgba(255,255,255,.7)}
+    .cand-body{background:var(--gray-100);padding:40px 0;min-height:60vh}
+    .filter-bar{background:#fff;border-radius:var(--radius-lg);padding:18px;margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap;border:1px solid var(--gray-200)}
+    .filter-bar select,.filter-bar input{padding:9px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-md);font-size:.875rem;font-family:var(--font-en);color:var(--gray-800);background:#fff}
+    .filter-bar select:focus,.filter-bar input:focus{outline:none;border-color:var(--green-accent)}
+    .filter-bar input{flex:1;min-width:220px}
+    .cand-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+    .cand-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius-lg);padding:22px;transition:all .3s;position:relative;overflow:hidden}
+    .cand-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--green-accent),var(--gold));transform:scaleX(0);transition:.3s}
+    .cand-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--green-accent)}
+    .cand-card:hover::before{transform:scaleX(1)}
+    .cand-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--green-dark),var(--green-accent));display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:900;color:#fff;margin:0 auto 14px;border:3px solid var(--gray-200)}
+    .cand-name{text-align:center;font-size:1rem;font-weight:800;color:var(--green-dark);margin-bottom:4px}
+    .cand-name-ur{text-align:center;font-family:var(--font-ur);font-size:.85rem;color:var(--gray-500);margin-bottom:10px}
+    .party-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:50px;font-size:.72rem;font-weight:700;margin-bottom:10px}
+    .cand-details{font-size:.78rem;color:var(--gray-500);display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+    .cand-detail-row{display:flex;justify-content:space-between}
+    .cand-detail-label{color:var(--gray-400)}
+    .cand-detail-val{color:var(--gray-800);font-weight:600}
+    .status-chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:50px;font-size:.7rem;font-weight:700}
+    .chip-approved{background:rgba(39,174,96,.1);color:#1a7a46}
+    .chip-pending{background:rgba(230,126,34,.1);color:#b8611a}
+    .chip-rejected{background:rgba(192,57,43,.1);color:#8b1a1a}
+    .cand-votes{text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--gray-100)}
+    .cand-votes-num{font-size:1.4rem;font-weight:900;color:var(--green-dark)}
+    .cand-votes-lbl{font-size:.7rem;color:var(--gray-400)}
+    .empty-state{text-align:center;padding:60px 20px;color:var(--gray-400);grid-column:1/-1}
+    .count-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+    .count-chip{background:#fff;border:1px solid var(--gray-200);border-radius:50px;padding:6px 16px;font-size:.8rem;font-weight:600;color:var(--gray-700)}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand"><div class="brand-flag"><div class="flag-green"></div><div class="flag-white"></div></div><div class="brand-text"><span class="brand-en">Pakistan EMS</span><span class="brand-ur">الیکشن مینجمنٹ سسٹم</span></div></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html" class="nav-link">Home</a></li>
+        <li><a href="elections.html" class="nav-link">Elections | انتخابات</a></li>
+        <li><a href="results.html" class="nav-link">Results | نتائج</a></li>
+        <li><a href="constituencies.html" class="nav-link">Constituencies | حلقے</a></li>
+        <li><a href="candidates.html" class="nav-link active">Candidates | امیدوار</a></li>
+        <li><a href="parties.html" class="nav-link">Parties | جماعتیں</a></li>
+        <li><a href="complaints.html" class="nav-link">Complaints</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+        <button class="nav-hamburger" id="navHamburger">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="hero-badge" style="margin-bottom:16px">👤 ECP Approved Candidates</div>
+      <h1>Candidates | امیدوار</h1>
+      <p class="subtitle-ur">انتخابات کے منظور شدہ امیدوار</p>
+      <p style="color:rgba(255,255,255,.65);margin-top:8px">Browse all ECP-approved candidates for National and Provincial Assembly elections</p>
+    </div>
+  </div>
+
+  <div class="cand-body">
+    <div class="container">
+      <div class="filter-bar">
+        <input type="search" id="searchCand" placeholder="🔍 Search candidate name, CNIC or party...">
+        <select id="electionFilter"><option value="">All Elections</option></select>
+        <select id="partyFilter"><option value="">All Parties</option></select>
+        <select id="provinceFilter">
+          <option value="">All Provinces</option>
+          <option value="Punjab">Punjab</option>
+          <option value="Sindh">Sindh</option>
+          <option value="KPK">KPK</option>
+          <option value="Balochistan">Balochistan</option>
+          <option value="Islamabad">Islamabad</option>
+        </select>
+        <select id="statusFilter">
+          <option value="">All Status</option>
+          <option value="APPROVED">✅ Approved</option>
+          <option value="PENDING">⏳ Pending</option>
+        </select>
+      </div>
+
+      <div class="count-bar">
+        <div class="count-chip">Total: <strong id="totalCands">—</strong></div>
+        <div class="count-chip" style="border-color:rgba(39,174,96,.3);color:var(--green-dark)">✅ Approved: <strong id="approvedCands">—</strong></div>
+        <div class="count-chip" style="border-color:rgba(230,126,34,.3);color:#b8611a">⏳ Pending: <strong id="pendingCands">—</strong></div>
+      </div>
+
+      <div class="cand-grid" id="candGrid">
+        <div class="empty-state"><div style="font-size:3rem">⏳</div><p>Loading candidates...</p></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer"><div class="footer-bottom"><div class="container"><p>© 2024 Election Commission of Pakistan</p></div></div></footer>
+
+  <script src="../js/main.js"></script>
+  <script>
+    const partyColors = { 'PTI':'#E94C3D','PMLN':'#006400','PPP':'#A52A2A','MQM':'#008080','JUI-F':'#2E8B57','ANP':'#DC143C','Independent':'#888' };
+
+    const demoCandidates = [
+      { id:1, name:'Imran Ahmed Khan', name_ur:'عمران احمد خان', party:'PTI', symbol:'Cricket Bat', constituency:'NA-53 Islamabad-I', province:'Islamabad', status:'APPROVED', age:71, votes:145230 },
+      { id:2, name:'Mian Muhammad Nawaz Sharif', name_ur:'میاں محمد نواز شریف', party:'PMLN', symbol:'Tiger', constituency:'NA-130 Lahore-XII', province:'Punjab', status:'APPROVED', age:74, votes:132500 },
+      { id:3, name:'Asif Ali Zardari', name_ur:'آصف علی زرداری', party:'PPP', symbol:'Arrow', constituency:'NA-236 Nawabshah', province:'Sindh', status:'APPROVED', age:68, votes:89400 },
+      { id:4, name:'Bilawal Bhutto Zardari', name_ur:'بلاول بھٹو زرداری', party:'PPP', symbol:'Arrow', constituency:'NA-194 Larkana-I', province:'Sindh', status:'APPROVED', age:35, votes:96700 },
+      { id:5, name:'Ch. Shujaat Hussain', name_ur:'چودھری شجاعت حسین', party:'PMLN', symbol:'Tiger', constituency:'NA-76 Gujrat-I', province:'Punjab', status:'APPROVED', age:77, votes:78900 },
+      { id:6, name:'Fazlur Rehman', name_ur:'فضل الرحمٰن', party:'JUI-F', symbol:'Book', constituency:'NA-30 Bannu', province:'KPK', status:'APPROVED', age:69, votes:67800 },
+      { id:7, name:'Asfandyar Wali Khan', name_ur:'اسفند یار ولی خان', party:'ANP', symbol:'Lantern', constituency:'NA-7 Charsadda', province:'KPK', status:'APPROVED', age:69, votes:42300 },
+      { id:8, name:'Altaf Hussain', name_ur:'الطاف حسین', party:'MQM', symbol:'Kite', constituency:'NA-240 Karachi East', province:'Sindh', status:'APPROVED', age:70, votes:58400 },
+      { id:9, name:'Muhammad Ali Khan', name_ur:'محمد علی خان', party:'Independent', symbol:'Pot', constituency:'NA-251 Turbat', province:'Balochistan', status:'PENDING', age:42, votes:0 },
+      { id:10, name:'Sardar Zulfiqar Ali Khan', name_ur:'سردار ذوالفقار علی خان', party:'PTI', symbol:'Cricket Bat', constituency:'PB-1 Quetta-I', province:'Balochistan', status:'APPROVED', age:55, votes:31200 },
+      { id:11, name:'Dr. Arif Alvi', name_ur:'ڈاکٹر عارف علوی', party:'PTI', symbol:'Cricket Bat', constituency:'NA-247 Karachi West', province:'Sindh', status:'APPROVED', age:74, votes:72100 },
+      { id:12, name:'Shahbaz Sharif', name_ur:'شہباز شریف', party:'PMLN', symbol:'Tiger', constituency:'NA-132 Lahore-XIV', province:'Punjab', status:'APPROVED', age:72, votes:128700 },
+    ];
+
+    let allCands = demoCandidates;
+
+    function getFiltered() {
+      const search   = document.getElementById('searchCand').value.toLowerCase();
+      const party    = document.getElementById('partyFilter').value;
+      const province = document.getElementById('provinceFilter').value;
+      const status   = document.getElementById('statusFilter').value;
+      return allCands.filter(c => {
+        if (search && !c.name.toLowerCase().includes(search) && !c.party.toLowerCase().includes(search) && !c.constituency.toLowerCase().includes(search)) return false;
+        if (party    && c.party !== party) return false;
+        if (province && c.province !== province) return false;
+        if (status   && c.status !== status) return false;
+        return true;
+      });
+    }
+
+    function render() {
+      const list = getFiltered();
+      document.getElementById('totalCands').textContent    = allCands.length;
+      document.getElementById('approvedCands').textContent = allCands.filter(c=>c.status==='APPROVED').length;
+      document.getElementById('pendingCands').textContent  = allCands.filter(c=>c.status==='PENDING').length;
+
+      const grid = document.getElementById('candGrid');
+      if (!list.length) { grid.innerHTML = '<div class="empty-state"><div style="font-size:3rem">🔍</div><p>No candidates match your search</p></div>'; return; }
+
+      grid.innerHTML = list.map(c => {
+        const initials = c.name.split(' ').map(w=>w[0]).slice(0,2).join('');
+        const color = partyColors[c.party] || '#888';
+        return `<div class="cand-card">
+          <div class="cand-avatar" style="background:linear-gradient(135deg,${color},${color}99)">${initials}</div>
+          <div class="cand-name">${c.name}</div>
+          <div class="cand-name-ur">${c.name_ur}</div>
+          <div style="text-align:center;margin-bottom:10px">
+            <span class="party-tag" style="background:${color}18;color:${color}">${c.party}</span>
+            <span class="status-chip chip-${c.status.toLowerCase()}" style="margin-left:4px">${c.status}</span>
+          </div>
+          <div class="cand-details">
+            <div class="cand-detail-row"><span class="cand-detail-label">📍 Constituency</span><span class="cand-detail-val" style="font-size:.75rem;text-align:right">${c.constituency}</span></div>
+            <div class="cand-detail-row"><span class="cand-detail-label">🗺️ Province</span><span class="cand-detail-val">${c.province}</span></div>
+            <div class="cand-detail-row"><span class="cand-detail-label">⚡ Symbol</span><span class="cand-detail-val">${c.symbol}</span></div>
+            <div class="cand-detail-row"><span class="cand-detail-label">🎂 Age</span><span class="cand-detail-val">${c.age} years</span></div>
+          </div>
+          ${c.votes > 0 ? `<div class="cand-votes"><div class="cand-votes-num">${c.votes.toLocaleString()}</div><div class="cand-votes-lbl">Votes Received</div></div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    // Populate party filter
+    const parties = [...new Set(demoCandidates.map(c=>c.party))].sort();
+    const partyEl = document.getElementById('partyFilter');
+    parties.forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = p; partyEl.appendChild(o); });
+
+    // Try API
+    EMS.api.get('/candidates?status=APPROVED').then(res => {
+      if (res.data.candidates.length) allCands = res.data.candidates;
+    }).catch(()=>{}).finally(()=>render());
+
+    ['searchCand','electionFilter','partyFilter','provinceFilter','statusFilter'].forEach(id => document.getElementById(id)?.addEventListener('input', render));
+    document.getElementById('navHamburger').onclick = () => document.getElementById('navLinks').classList.toggle('open');
+    window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', scrollY > 50));
+  </script>
+</body>
+</html>
